@@ -1,0 +1,1891 @@
+[
+  {
+    "name": "list_all_organizations",
+    "operation": "list_all_organizations",
+    "description": "List all organizations",
+    "method": "GET",
+    "endpoint": "/api/v1/organizations",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_organization",
+    "operation": "get_a_single_organization",
+    "description": "Get a single organization",
+    "method": "GET",
+    "endpoint": "/api/v1/organizations/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_organization",
+    "operation": "create_a_new_organization",
+    "description": "Create a new organization",
+    "method": "POST",
+    "endpoint": "/api/v1/organizations",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_an_organization",
+    "operation": "update_an_organization",
+    "description": "Update an organization",
+    "method": "PUT",
+    "endpoint": "/api/v1/organizations/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_an_organization",
+    "operation": "delete_an_organization",
+    "description": "Delete an organization",
+    "method": "DELETE",
+    "endpoint": "/api/v1/organizations/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "activate_an_organization",
+    "operation": "activate_an_organization",
+    "description": "Activate an organization",
+    "method": "POST",
+    "endpoint": "/api/v1/organizations/{id}/activate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "deactivate_an_organization",
+    "operation": "deactivate_an_organization",
+    "description": "Deactivate an organization",
+    "method": "POST",
+    "endpoint": "/api/v1/organizations/{id}/deactivate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_agents",
+    "operation": "list_all_agents",
+    "description": "List all agents",
+    "method": "GET",
+    "endpoint": "/api/v1/agents",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_agent",
+    "operation": "get_a_single_agent",
+    "description": "Get a single agent",
+    "method": "GET",
+    "endpoint": "/api/v1/agents/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_agent",
+    "operation": "create_a_new_agent",
+    "description": "Create a new agent",
+    "method": "POST",
+    "endpoint": "/api/v1/agents",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_an_agent",
+    "operation": "update_an_agent",
+    "description": "Update an agent",
+    "method": "PUT",
+    "endpoint": "/api/v1/agents/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_an_agent",
+    "operation": "delete_an_agent",
+    "description": "Delete an agent",
+    "method": "DELETE",
+    "endpoint": "/api/v1/agents/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "activate_an_agent",
+    "operation": "activate_an_agent",
+    "description": "Activate an agent",
+    "method": "POST",
+    "endpoint": "/api/v1/agents/{id}/activate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "deactivate_an_agent",
+    "operation": "deactivate_an_agent",
+    "description": "Deactivate an agent",
+    "method": "POST",
+    "endpoint": "/api/v1/agents/{id}/deactivate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_profiles",
+    "operation": "list_all_profiles",
+    "description": "List all profiles",
+    "method": "GET",
+    "endpoint": "/api/v1/profiles",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_profile",
+    "operation": "get_a_single_profile",
+    "description": "Get a single profile",
+    "method": "GET",
+    "endpoint": "/api/v1/profiles/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_profile",
+    "operation": "create_a_new_profile",
+    "description": "Create a new profile",
+    "method": "POST",
+    "endpoint": "/api/v1/profiles",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_profile",
+    "operation": "update_a_profile",
+    "description": "Update a profile",
+    "method": "PUT",
+    "endpoint": "/api/v1/profiles/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_profile",
+    "operation": "delete_a_profile",
+    "description": "Delete a profile",
+    "method": "DELETE",
+    "endpoint": "/api/v1/profiles/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_roles",
+    "operation": "list_all_roles",
+    "description": "List all roles",
+    "method": "GET",
+    "endpoint": "/api/v1/roles",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_role",
+    "operation": "get_a_single_role",
+    "description": "Get a single role",
+    "method": "GET",
+    "endpoint": "/api/v1/roles/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_role",
+    "operation": "create_a_new_role",
+    "description": "Create a new role",
+    "method": "POST",
+    "endpoint": "/api/v1/roles",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_role",
+    "operation": "update_a_role",
+    "description": "Update a role",
+    "method": "PUT",
+    "endpoint": "/api/v1/roles/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_role",
+    "operation": "delete_a_role",
+    "description": "Delete a role",
+    "method": "DELETE",
+    "endpoint": "/api/v1/roles/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_teams",
+    "operation": "list_all_teams",
+    "description": "List all teams",
+    "method": "GET",
+    "endpoint": "/api/v1/teams",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_team",
+    "operation": "get_a_single_team",
+    "description": "Get a single team",
+    "method": "GET",
+    "endpoint": "/api/v1/teams/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_team",
+    "operation": "create_a_new_team",
+    "description": "Create a new team",
+    "method": "POST",
+    "endpoint": "/api/v1/teams",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_team",
+    "operation": "update_a_team",
+    "description": "Update a team",
+    "method": "PUT",
+    "endpoint": "/api/v1/teams/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_team",
+    "operation": "delete_a_team",
+    "description": "Delete a team",
+    "method": "DELETE",
+    "endpoint": "/api/v1/teams/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_departments",
+    "operation": "list_all_departments",
+    "description": "List all departments",
+    "method": "GET",
+    "endpoint": "/api/v1/departments",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_department",
+    "operation": "get_a_single_department",
+    "description": "Get a single department",
+    "method": "GET",
+    "endpoint": "/api/v1/departments/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_department",
+    "operation": "create_a_new_department",
+    "description": "Create a new department",
+    "method": "POST",
+    "endpoint": "/api/v1/departments",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_department",
+    "operation": "update_a_department",
+    "description": "Update a department",
+    "method": "PUT",
+    "endpoint": "/api/v1/departments/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_department",
+    "operation": "delete_a_department",
+    "description": "Delete a department",
+    "method": "DELETE",
+    "endpoint": "/api/v1/departments/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_tickets",
+    "operation": "list_all_tickets",
+    "description": "List all tickets",
+    "method": "GET",
+    "endpoint": "/api/v1/tickets",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_ticket",
+    "operation": "get_a_single_ticket",
+    "description": "Get a single ticket",
+    "method": "GET",
+    "endpoint": "/api/v1/tickets/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_ticket",
+    "operation": "create_a_new_ticket",
+    "description": "Create a new ticket",
+    "method": "POST",
+    "endpoint": "/api/v1/tickets",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_ticket",
+    "operation": "update_a_ticket",
+    "description": "Update a ticket",
+    "method": "PATCH",
+    "endpoint": "/api/v1/tickets/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_ticket",
+    "operation": "delete_a_ticket",
+    "description": "Delete a ticket",
+    "method": "DELETE",
+    "endpoint": "/api/v1/tickets/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "activate_a_ticket",
+    "operation": "activate_a_ticket",
+    "description": "Activate a ticket",
+    "method": "POST",
+    "endpoint": "/api/v1/tickets/{id}/activate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "deactivate_a_ticket",
+    "operation": "deactivate_a_ticket",
+    "description": "Deactivate a ticket",
+    "method": "POST",
+    "endpoint": "/api/v1/tickets/{id}/deactivate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "merge_two_tickets",
+    "operation": "merge_two_tickets",
+    "description": "Merge two tickets",
+    "method": "POST",
+    "endpoint": "/api/v1/tickets/{id}/merge",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "clone_a_ticket",
+    "operation": "clone_a_ticket",
+    "description": "Clone a ticket",
+    "method": "POST",
+    "endpoint": "/api/v1/tickets/{id}/clone",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_threads_for_a_ticket",
+    "operation": "list_all_threads_for_a_ticket",
+    "description": "List all threads for a ticket",
+    "method": "GET",
+    "endpoint": "/api/v1/tickets/{id}/threads",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_thread",
+    "operation": "get_a_single_thread",
+    "description": "Get a single thread",
+    "method": "GET",
+    "endpoint": "/api/v1/threads/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_thread_for_a_ticket",
+    "operation": "create_a_new_thread_for_a_ticket",
+    "description": "Create a new thread for a ticket",
+    "method": "POST",
+    "endpoint": "/api/v1/tickets/{id}/threads",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_thread",
+    "operation": "update_a_thread",
+    "description": "Update a thread",
+    "method": "PATCH",
+    "endpoint": "/api/v1/threads/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_thread",
+    "operation": "delete_a_thread",
+    "description": "Delete a thread",
+    "method": "DELETE",
+    "endpoint": "/api/v1/threads/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_comments_for_a_thread",
+    "operation": "list_all_comments_for_a_thread",
+    "description": "List all comments for a thread",
+    "method": "GET",
+    "endpoint": "/api/v1/threads/{id}/comments",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_comment",
+    "operation": "get_a_single_comment",
+    "description": "Get a single comment",
+    "method": "GET",
+    "endpoint": "/api/v1/comments/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_comment_for_a_thread",
+    "operation": "create_a_new_comment_for_a_thread",
+    "description": "Create a new comment for a thread",
+    "method": "POST",
+    "endpoint": "/api/v1/threads/{id}/comments",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_comment",
+    "operation": "update_a_comment",
+    "description": "Update a comment",
+    "method": "PATCH",
+    "endpoint": "/api/v1/comments/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_comment",
+    "operation": "delete_a_comment",
+    "description": "Delete a comment",
+    "method": "DELETE",
+    "endpoint": "/api/v1/comments/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_attachments_for_a_ticket",
+    "operation": "list_all_attachments_for_a_ticket",
+    "description": "List all attachments for a ticket",
+    "method": "GET",
+    "endpoint": "/api/v1/tickets/{id}/attachments",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_attachment",
+    "operation": "get_a_single_attachment",
+    "description": "Get a single attachment",
+    "method": "GET",
+    "endpoint": "/api/v1/attachments/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "upload_a_new_attachment_for_a_ticket",
+    "operation": "upload_a_new_attachment_for_a_ticket",
+    "description": "Upload a new attachment for a ticket",
+    "method": "POST",
+    "endpoint": "/api/v1/tickets/{id}/attachments",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "delete_an_attachment",
+    "operation": "delete_an_attachment",
+    "description": "Delete an attachment",
+    "method": "DELETE",
+    "endpoint": "/api/v1/attachments/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_time_entries_for_a_ticket",
+    "operation": "list_all_time_entries_for_a_ticket",
+    "description": "List all time entries for a ticket",
+    "method": "GET",
+    "endpoint": "/api/v1/tickets/{id}/time_entries",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_time_entry",
+    "operation": "get_a_single_time_entry",
+    "description": "Get a single time entry",
+    "method": "GET",
+    "endpoint": "/api/v1/time_entries/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_time_entry_for_a_ticket",
+    "operation": "create_a_new_time_entry_for_a_ticket",
+    "description": "Create a new time entry for a ticket",
+    "method": "POST",
+    "endpoint": "/api/v1/tickets/{id}/time_entries",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_time_entry",
+    "operation": "update_a_time_entry",
+    "description": "Update a time entry",
+    "method": "PATCH",
+    "endpoint": "/api/v1/time_entries/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_time_entry",
+    "operation": "delete_a_time_entry",
+    "description": "Delete a time entry",
+    "method": "DELETE",
+    "endpoint": "/api/v1/time_entries/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_contacts",
+    "operation": "list_all_contacts",
+    "description": "List all contacts",
+    "method": "GET",
+    "endpoint": "/api/v1/contacts",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_contact_by_id",
+    "operation": "get_a_single_contact_by_id",
+    "description": "Get a single contact by ID",
+    "method": "GET",
+    "endpoint": "/api/v1/contacts/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_contact",
+    "operation": "create_a_new_contact",
+    "description": "Create a new contact",
+    "method": "POST",
+    "endpoint": "/api/v1/contacts",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_contact_by_id",
+    "operation": "update_a_contact_by_id",
+    "description": "Update a contact by ID",
+    "method": "PUT",
+    "endpoint": "/api/v1/contacts/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "partially_update_a_contact_by_id",
+    "operation": "partially_update_a_contact_by_id",
+    "description": "Partially update a contact by ID",
+    "method": "PATCH",
+    "endpoint": "/api/v1/contacts/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_contact_by_id",
+    "operation": "delete_a_contact_by_id",
+    "description": "Delete a contact by ID",
+    "method": "DELETE",
+    "endpoint": "/api/v1/contacts/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "activate_a_contact_by_id",
+    "operation": "activate_a_contact_by_id",
+    "description": "Activate a contact by ID",
+    "method": "POST",
+    "endpoint": "/api/v1/contacts/{id}/activate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "deactivate_a_contact_by_id",
+    "operation": "deactivate_a_contact_by_id",
+    "description": "Deactivate a contact by ID",
+    "method": "POST",
+    "endpoint": "/api/v1/contacts/{id}/deactivate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "get_related_data_for_a_contact_by_id",
+    "operation": "get_related_data_for_a_contact_by_id",
+    "description": "Get related data for a contact by ID",
+    "method": "GET",
+    "endpoint": "/api/v1/contacts/{id}/related",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_accounts",
+    "operation": "list_all_accounts",
+    "description": "List all accounts",
+    "method": "GET",
+    "endpoint": "/api/v1/accounts",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_account_by_id",
+    "operation": "get_a_single_account_by_id",
+    "description": "Get a single account by ID",
+    "method": "GET",
+    "endpoint": "/api/v1/accounts/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_account",
+    "operation": "create_a_new_account",
+    "description": "Create a new account",
+    "method": "POST",
+    "endpoint": "/api/v1/accounts",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_an_account_by_id",
+    "operation": "update_an_account_by_id",
+    "description": "Update an account by ID",
+    "method": "PUT",
+    "endpoint": "/api/v1/accounts/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "partially_update_an_account_by_id",
+    "operation": "partially_update_an_account_by_id",
+    "description": "Partially update an account by ID",
+    "method": "PATCH",
+    "endpoint": "/api/v1/accounts/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_an_account_by_id",
+    "operation": "delete_an_account_by_id",
+    "description": "Delete an account by ID",
+    "method": "DELETE",
+    "endpoint": "/api/v1/accounts/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "merge_two_accounts_by_id",
+    "operation": "merge_two_accounts_by_id",
+    "description": "Merge two accounts by ID",
+    "method": "POST",
+    "endpoint": "/api/v1/accounts/{id}/merge",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_contact_groups",
+    "operation": "list_all_contact_groups",
+    "description": "List all contact groups",
+    "method": "GET",
+    "endpoint": "/api/v1/contact_groups",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_contact_group_by_id",
+    "operation": "get_a_single_contact_group_by_id",
+    "description": "Get a single contact group by ID",
+    "method": "GET",
+    "endpoint": "/api/v1/contact_groups/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_contact_group",
+    "operation": "create_a_new_contact_group",
+    "description": "Create a new contact group",
+    "method": "POST",
+    "endpoint": "/api/v1/contact_groups",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_contact_group_by_id",
+    "operation": "update_a_contact_group_by_id",
+    "description": "Update a contact group by ID",
+    "method": "PUT",
+    "endpoint": "/api/v1/contact_groups/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "partially_update_a_contact_group_by_id",
+    "operation": "partially_update_a_contact_group_by_id",
+    "description": "Partially update a contact group by ID",
+    "method": "PATCH",
+    "endpoint": "/api/v1/contact_groups/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_contact_group_by_id",
+    "operation": "delete_a_contact_group_by_id",
+    "description": "Delete a contact group by ID",
+    "method": "DELETE",
+    "endpoint": "/api/v1/contact_groups/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_articles",
+    "operation": "list_all_articles",
+    "description": "List all articles",
+    "method": "GET",
+    "endpoint": "/api/v1/articles",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_article",
+    "operation": "get_a_single_article",
+    "description": "Get a single article",
+    "method": "GET",
+    "endpoint": "/api/v1/articles/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_article",
+    "operation": "create_a_new_article",
+    "description": "Create a new article",
+    "method": "POST",
+    "endpoint": "/api/v1/articles",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_an_article",
+    "operation": "update_an_article",
+    "description": "Update an article",
+    "method": "PUT",
+    "endpoint": "/api/v1/articles/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_an_article",
+    "operation": "delete_an_article",
+    "description": "Delete an article",
+    "method": "DELETE",
+    "endpoint": "/api/v1/articles/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "activate_an_article",
+    "operation": "activate_an_article",
+    "description": "Activate an article",
+    "method": "POST",
+    "endpoint": "/api/v1/articles/{id}/activate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "deactivate_an_article",
+    "operation": "deactivate_an_article",
+    "description": "Deactivate an article",
+    "method": "POST",
+    "endpoint": "/api/v1/articles/{id}/deactivate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "clone_an_article",
+    "operation": "clone_an_article",
+    "description": "Clone an article",
+    "method": "POST",
+    "endpoint": "/api/v1/articles/{id}/clone",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_categories",
+    "operation": "list_all_categories",
+    "description": "List all categories",
+    "method": "GET",
+    "endpoint": "/api/v1/categories",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_category",
+    "operation": "get_a_single_category",
+    "description": "Get a single category",
+    "method": "GET",
+    "endpoint": "/api/v1/categories/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_category",
+    "operation": "create_a_new_category",
+    "description": "Create a new category",
+    "method": "POST",
+    "endpoint": "/api/v1/categories",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_category",
+    "operation": "update_a_category",
+    "description": "Update a category",
+    "method": "PUT",
+    "endpoint": "/api/v1/categories/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_category",
+    "operation": "delete_a_category",
+    "description": "Delete a category",
+    "method": "DELETE",
+    "endpoint": "/api/v1/categories/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_sections",
+    "operation": "list_all_sections",
+    "description": "List all sections",
+    "method": "GET",
+    "endpoint": "/api/v1/sections",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_section",
+    "operation": "get_a_single_section",
+    "description": "Get a single section",
+    "method": "GET",
+    "endpoint": "/api/v1/sections/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_section",
+    "operation": "create_a_new_section",
+    "description": "Create a new section",
+    "method": "POST",
+    "endpoint": "/api/v1/sections",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_section",
+    "operation": "update_a_section",
+    "description": "Update a section",
+    "method": "PUT",
+    "endpoint": "/api/v1/sections/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_section",
+    "operation": "delete_a_section",
+    "description": "Delete a section",
+    "method": "DELETE",
+    "endpoint": "/api/v1/sections/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_article_templates",
+    "operation": "list_all_article_templates",
+    "description": "List all article templates",
+    "method": "GET",
+    "endpoint": "/api/v1/article-templates",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_article_template",
+    "operation": "get_a_single_article_template",
+    "description": "Get a single article template",
+    "method": "GET",
+    "endpoint": "/api/v1/article-templates/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_article_template",
+    "operation": "create_a_new_article_template",
+    "description": "Create a new article template",
+    "method": "POST",
+    "endpoint": "/api/v1/article-templates",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_an_article_template",
+    "operation": "update_an_article_template",
+    "description": "Update an article template",
+    "method": "PUT",
+    "endpoint": "/api/v1/article-templates/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_an_article_template",
+    "operation": "delete_an_article_template",
+    "description": "Delete an article template",
+    "method": "DELETE",
+    "endpoint": "/api/v1/article-templates/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_rules",
+    "operation": "list_all_rules",
+    "description": "List all rules",
+    "method": "GET",
+    "endpoint": "/api/v1/rules",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_rule",
+    "operation": "get_a_single_rule",
+    "description": "Get a single rule",
+    "method": "GET",
+    "endpoint": "/api/v1/rules/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_rule",
+    "operation": "create_a_new_rule",
+    "description": "Create a new rule",
+    "method": "POST",
+    "endpoint": "/api/v1/rules",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_rule",
+    "operation": "update_a_rule",
+    "description": "Update a rule",
+    "method": "PUT",
+    "endpoint": "/api/v1/rules/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_rule",
+    "operation": "delete_a_rule",
+    "description": "Delete a rule",
+    "method": "DELETE",
+    "endpoint": "/api/v1/rules/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "activate_a_rule",
+    "operation": "activate_a_rule",
+    "description": "Activate a rule",
+    "method": "POST",
+    "endpoint": "/api/v1/rules/{id}/activate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "deactivate_a_rule",
+    "operation": "deactivate_a_rule",
+    "description": "Deactivate a rule",
+    "method": "POST",
+    "endpoint": "/api/v1/rules/{id}/deactivate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_workflows",
+    "operation": "list_all_workflows",
+    "description": "List all workflows",
+    "method": "GET",
+    "endpoint": "/api/v1/workflows",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_workflow",
+    "operation": "get_a_single_workflow",
+    "description": "Get a single workflow",
+    "method": "GET",
+    "endpoint": "/api/v1/workflows/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_workflow",
+    "operation": "create_a_new_workflow",
+    "description": "Create a new workflow",
+    "method": "POST",
+    "endpoint": "/api/v1/workflows",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_workflow",
+    "operation": "update_a_workflow",
+    "description": "Update a workflow",
+    "method": "PUT",
+    "endpoint": "/api/v1/workflows/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_workflow",
+    "operation": "delete_a_workflow",
+    "description": "Delete a workflow",
+    "method": "DELETE",
+    "endpoint": "/api/v1/workflows/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "activate_a_workflow",
+    "operation": "activate_a_workflow",
+    "description": "Activate a workflow",
+    "method": "POST",
+    "endpoint": "/api/v1/workflows/{id}/activate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "deactivate_a_workflow",
+    "operation": "deactivate_a_workflow",
+    "description": "Deactivate a workflow",
+    "method": "POST",
+    "endpoint": "/api/v1/workflows/{id}/deactivate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_sla_policies",
+    "operation": "list_all_sla_policies",
+    "description": "List all SLA policies",
+    "method": "GET",
+    "endpoint": "/api/v1/sla_policies",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_sla_policy",
+    "operation": "get_a_single_sla_policy",
+    "description": "Get a single SLA policy",
+    "method": "GET",
+    "endpoint": "/api/v1/sla_policies/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_sla_policy",
+    "operation": "create_a_new_sla_policy",
+    "description": "Create a new SLA policy",
+    "method": "POST",
+    "endpoint": "/api/v1/sla_policies",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_an_sla_policy",
+    "operation": "update_an_sla_policy",
+    "description": "Update an SLA policy",
+    "method": "PUT",
+    "endpoint": "/api/v1/sla_policies/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_an_sla_policy",
+    "operation": "delete_an_sla_policy",
+    "description": "Delete an SLA policy",
+    "method": "DELETE",
+    "endpoint": "/api/v1/sla_policies/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "activate_an_sla_policy",
+    "operation": "activate_an_sla_policy",
+    "description": "Activate an SLA policy",
+    "method": "POST",
+    "endpoint": "/api/v1/sla_policies/{id}/activate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "deactivate_an_sla_policy",
+    "operation": "deactivate_an_sla_policy",
+    "description": "Deactivate an SLA policy",
+    "method": "POST",
+    "endpoint": "/api/v1/sla_policies/{id}/deactivate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_reports",
+    "operation": "list_all_reports",
+    "description": "List all reports",
+    "method": "GET",
+    "endpoint": "/api/v1/reports",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_report",
+    "operation": "get_a_single_report",
+    "description": "Get a single report",
+    "method": "GET",
+    "endpoint": "/api/v1/reports/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_report",
+    "operation": "create_a_new_report",
+    "description": "Create a new report",
+    "method": "POST",
+    "endpoint": "/api/v1/reports",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_report",
+    "operation": "update_a_report",
+    "description": "Update a report",
+    "method": "PUT",
+    "endpoint": "/api/v1/reports/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_report",
+    "operation": "delete_a_report",
+    "description": "Delete a report",
+    "method": "DELETE",
+    "endpoint": "/api/v1/reports/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_dashboards",
+    "operation": "list_all_dashboards",
+    "description": "List all dashboards",
+    "method": "GET",
+    "endpoint": "/api/v1/dashboards",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_single_dashboard",
+    "operation": "get_a_single_dashboard",
+    "description": "Get a single dashboard",
+    "method": "GET",
+    "endpoint": "/api/v1/dashboards/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_dashboard",
+    "operation": "create_a_new_dashboard",
+    "description": "Create a new dashboard",
+    "method": "POST",
+    "endpoint": "/api/v1/dashboards",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_dashboard",
+    "operation": "update_a_dashboard",
+    "description": "Update a dashboard",
+    "method": "PUT",
+    "endpoint": "/api/v1/dashboards/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_dashboard",
+    "operation": "delete_a_dashboard",
+    "description": "Delete a dashboard",
+    "method": "DELETE",
+    "endpoint": "/api/v1/dashboards/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "get_analytics_data",
+    "operation": "get_analytics_data",
+    "description": "Get analytics data",
+    "method": "GET",
+    "endpoint": "/api/v1/analytics",
+    "category": "General",
+    "parameters": {}
+  },
+  {
+    "name": "list_all_custom_fields",
+    "operation": "list_all_custom_fields",
+    "description": "List all custom fields",
+    "method": "GET",
+    "endpoint": "/api/v1/custom_fields",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_specific_custom_field",
+    "operation": "get_a_specific_custom_field",
+    "description": "Get a specific custom field",
+    "method": "GET",
+    "endpoint": "/api/v1/custom_fields/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_custom_field",
+    "operation": "create_a_new_custom_field",
+    "description": "Create a new custom field",
+    "method": "POST",
+    "endpoint": "/api/v1/custom_fields",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_custom_field",
+    "operation": "update_a_custom_field",
+    "description": "Update a custom field",
+    "method": "PUT",
+    "endpoint": "/api/v1/custom_fields/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_custom_field",
+    "operation": "delete_a_custom_field",
+    "description": "Delete a custom field",
+    "method": "DELETE",
+    "endpoint": "/api/v1/custom_fields/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "activate_a_custom_field",
+    "operation": "activate_a_custom_field",
+    "description": "Activate a custom field",
+    "method": "POST",
+    "endpoint": "/api/v1/custom_fields/{id}/activate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "deactivate_a_custom_field",
+    "operation": "deactivate_a_custom_field",
+    "description": "Deactivate a custom field",
+    "method": "POST",
+    "endpoint": "/api/v1/custom_fields/{id}/deactivate",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_views",
+    "operation": "list_all_views",
+    "description": "List all views",
+    "method": "GET",
+    "endpoint": "/api/v1/views",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_specific_view",
+    "operation": "get_a_specific_view",
+    "description": "Get a specific view",
+    "method": "GET",
+    "endpoint": "/api/v1/views/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_view",
+    "operation": "create_a_new_view",
+    "description": "Create a new view",
+    "method": "POST",
+    "endpoint": "/api/v1/views",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_view",
+    "operation": "update_a_view",
+    "description": "Update a view",
+    "method": "PUT",
+    "endpoint": "/api/v1/views/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_view",
+    "operation": "delete_a_view",
+    "description": "Delete a view",
+    "method": "DELETE",
+    "endpoint": "/api/v1/views/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_layouts",
+    "operation": "list_all_layouts",
+    "description": "List all layouts",
+    "method": "GET",
+    "endpoint": "/api/v1/layouts",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_specific_layout",
+    "operation": "get_a_specific_layout",
+    "description": "Get a specific layout",
+    "method": "GET",
+    "endpoint": "/api/v1/layouts/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_layout",
+    "operation": "create_a_new_layout",
+    "description": "Create a new layout",
+    "method": "POST",
+    "endpoint": "/api/v1/layouts",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_layout",
+    "operation": "update_a_layout",
+    "description": "Update a layout",
+    "method": "PUT",
+    "endpoint": "/api/v1/layouts/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_layout",
+    "operation": "delete_a_layout",
+    "description": "Delete a layout",
+    "method": "DELETE",
+    "endpoint": "/api/v1/layouts/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_webhooks",
+    "operation": "list_all_webhooks",
+    "description": "List all webhooks",
+    "method": "GET",
+    "endpoint": "/api/v1/webhooks",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_specific_webhook",
+    "operation": "get_a_specific_webhook",
+    "description": "Get a specific webhook",
+    "method": "GET",
+    "endpoint": "/api/v1/webhooks/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_webhook",
+    "operation": "create_a_new_webhook",
+    "description": "Create a new webhook",
+    "method": "POST",
+    "endpoint": "/api/v1/webhooks",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_a_webhook",
+    "operation": "update_a_webhook",
+    "description": "Update a webhook",
+    "method": "PUT",
+    "endpoint": "/api/v1/webhooks/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_a_webhook",
+    "operation": "delete_a_webhook",
+    "description": "Delete a webhook",
+    "method": "DELETE",
+    "endpoint": "/api/v1/webhooks/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "list_all_email_templates",
+    "operation": "list_all_email_templates",
+    "description": "List all email templates",
+    "method": "GET",
+    "endpoint": "/api/v1/email_templates",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "get_a_specific_email_template",
+    "operation": "get_a_specific_email_template",
+    "description": "Get a specific email template",
+    "method": "GET",
+    "endpoint": "/api/v1/email_templates/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  },
+  {
+    "name": "create_a_new_email_template",
+    "operation": "create_a_new_email_template",
+    "description": "Create a new email template",
+    "method": "POST",
+    "endpoint": "/api/v1/email_templates",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "update_an_email_template",
+    "operation": "update_an_email_template",
+    "description": "Update an email template",
+    "method": "PUT",
+    "endpoint": "/api/v1/email_templates/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)",
+      "properties": "object - Properties to update"
+    }
+  },
+  {
+    "name": "delete_an_email_template",
+    "operation": "delete_an_email_template",
+    "description": "Delete an email template",
+    "method": "DELETE",
+    "endpoint": "/api/v1/email_templates/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    }
+  }
+]

@@ -1,0 +1,44 @@
+"""
+Test script for {{ config.platform.title() }} Tools
+{{ "=" * (config.platform|length + 20) }}
+
+Test the individual tools functionality.
+"""
+
+import asyncio
+import json
+from tools import {{ config.platform|snake_case }}_tools
+
+async def test_tools():
+    """Test the tools module"""
+    print(f"Testing {{ config.platform }} Tools")
+    print("=" * 50)
+    
+    # Initialize tools
+    tools = {{ config.platform|snake_case }}_tools()
+    
+    # Test each tool
+    {% for tool in config.tools %}
+    print(f"\nTesting {{ tool.name }}...")
+    try:
+        {% if tool.parameters %}
+        test_params = {
+            {% for param in tool.parameters %}
+            "{{ param.name }}": "test_{{ param.name }}"{% if not loop.last %},{% endif %}
+            {% endfor %}
+        }
+        result = await tools.{{ tool.name }}(**test_params)
+        {% else %}
+        result = await tools.{{ tool.name }}()
+        {% endif %}
+        print(f"✅ {{ tool.name }}: {result}")
+    except Exception as e:
+        print(f"❌ {{ tool.name }} failed: {e}")
+    
+    {% endfor %}
+    
+    print("\n" + "=" * 50)
+    print("Tools test completed!")
+
+if __name__ == "__main__":
+    asyncio.run(test_tools()) 

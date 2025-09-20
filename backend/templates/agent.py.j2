@@ -1,0 +1,209 @@
+"""
+{{ config.name }}
+{{ "=" * config.name|length }}
+
+Generated {{ config.platform.title() }} integration agent.
+Platform: {{ config.platform }}
+Version: {{ config.version }}
+Generated at: {{ timestamp() }}
+
+This agent provides the following capabilities:
+{% for tool in config.tools %}
+- {{ tool.name }}: {{ tool.description }}
+{% endfor %}
+"""
+
+import os
+import json
+import logging
+from typing import Dict, Any, List, Optional
+from datetime import datetime
+
+from api_client import {{ config.platform.title() }}Client
+from tools import {{ config.platform.title() }}Tools
+from intent_mapping import IntentMapper
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+class {{ config.platform.title() }}Agent:
+    """
+    {{ config.name }} - Intelligent agent for {{ config.platform.title() }} integration
+    
+    This agent understands natural language and converts prompts into
+    {{ config.platform.title() }} API calls automatically.
+    """
+    
+    def __init__(self, config_path: Optional[str] = None):
+        """Initialize the {{ config.platform.title() }} agent"""
+        self.config = self._load_config(config_path)
+        self.api_client = {{ config.platform.title() }}Client(self.config)
+        self.tools = {{ config.platform.title() }}Tools(self.api_client)
+        self.intent_mapper = IntentMapper()
+        
+        logger.info(f"{{ config.platform.title() }}Agent initialized with {len(self.config['tools'])} tools")
+    
+    def _load_config(self, config_path: Optional[str] = None) -> Dict[str, Any]:
+        """Load agent configuration"""
+        if config_path is None:
+            config_path = os.path.join(os.path.dirname(__file__), "config.json")
+        
+        try:
+            with open(config_path, 'r') as f:
+                return json.load(f)
+        except FileNotFoundError:
+            logger.error(f"Config file not found: {config_path}")
+            raise
+        except json.JSONDecodeError as e:
+            logger.error(f"Invalid JSON in config file: {e}")
+            raise
+    
+    async def process(self, prompt: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """
+        Process a natural language prompt and execute the appropriate action
+        
+        Args:
+            prompt: Natural language instruction
+            context: Optional context information
+            
+        Returns:
+            Dictionary containing the execution result
+        """
+        if context is None:
+            context = {}
+        
+        try:
+            # Resolve intent from prompt
+            intent_result = await self.intent_mapper.resolve_intent(prompt)
+            
+            if not intent_result.get("tool"):
+                return {
+                    "success": False,
+                    "error": "Could not understand the request",
+                    "prompt": prompt,
+                    "suggestions": self._get_suggestions()
+                }
+            
+            tool_name = intent_result["tool"]
+            parameters = intent_result.get("parameters", {})
+            
+            # Merge context parameters
+            parameters.update(context)
+            
+            # Execute the tool
+            result = await self._execute_tool(tool_name, parameters)
+            
+            return {
+                "success": True,
+                "tool": tool_name,
+                "parameters": parameters,
+                "result": result,
+                "confidence": intent_result.get("confidence", 0),
+                "prompt": prompt
+            }
+            
+        except Exception as e:
+            logger.error(f"Error processing prompt '{prompt}': {str(e)}")
+            return {
+                "success": False,
+                "error": str(e),
+                "prompt": prompt
+            }
+    
+    async def _execute_tool(self, tool_name: str, parameters: Dict[str, Any]) -> Any:
+        """Execute a specific tool with given parameters"""
+        if not hasattr(self.tools, tool_name):
+            raise ValueError(f"Unknown tool: {tool_name}")
+        
+        tool_method = getattr(self.tools, tool_name)
+        return await tool_method(**parameters)
+    
+    def discover(self) -> Dict[str, Any]:
+        """
+        Discover available capabilities
+        
+        Returns:
+            Dictionary describing available tools and their usage
+        """
+        capabilities = {
+            "platform": self.config["platform"],
+            "name": self.config["name"],
+            "description": self.config.get("description", ""),
+            "version": self.config.get("version", "1.0.0"),
+            "tools": []
+        }
+        
+        for tool_config in self.config["tools"]:
+            tool_info = {
+                "name": tool_config["name"],
+                "description": tool_config["description"],
+                "parameters": tool_config["parameters"],
+                "sample_prompts": tool_config.get("sample_prompts", [])
+            }
+            capabilities["tools"].append(tool_info)
+        
+        return capabilities
+    
+    def health(self) -> Dict[str, Any]:
+        """
+        Check agent health status
+        
+        Returns:
+            Health status information
+        """
+        try:
+            # Test API connectivity
+            status = self.api_client.test_connection()
+            
+            return {
+                "status": "healthy" if status else "unhealthy",
+                "platform": self.config["platform"],
+                "tools_count": len(self.config["tools"]),
+                "api_connection": status,
+                "timestamp": datetime.now().isoformat()
+            }
+        except Exception as e:
+            return {
+                "status": "unhealthy",
+                "error": str(e),
+                "timestamp": datetime.now().isoformat()
+            }
+    
+    def _get_suggestions(self) -> List[str]:
+        """Get example prompts for user guidance"""
+        suggestions = []
+        
+        for tool_config in self.config["tools"]:
+            sample_prompts = tool_config.get("sample_prompts", [])
+            if sample_prompts:
+                suggestions.extend(sample_prompts[:2])  # Take first 2 examples
+        
+        return suggestions[:5]  # Return max 5 suggestions
+
+    async def batch_process(self, prompts: List[str], context: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+        """
+        Process multiple prompts in batch
+        
+        Args:
+            prompts: List of natural language instructions
+            context: Optional shared context
+            
+        Returns:
+            List of results for each prompt
+        """
+        results = []
+        
+        for prompt in prompts:
+            result = await self.process(prompt, context)
+            results.append(result)
+        
+        return results
+
+# Backwards compatibility aliases
+{{ config.platform.title() }}Integration = {{ config.platform.title() }}Agent
+{{ config.platform | title }}Bot = {{ config.platform.title() }}Agent
+
+def timestamp():
+    """Helper function for timestamp in template"""
+    return datetime.now().isoformat() 

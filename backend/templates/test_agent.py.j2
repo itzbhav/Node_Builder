@@ -1,0 +1,62 @@
+"""
+Test script for {{ config.platform.title() }} Agent
+{{ "=" * (config.platform|length + 20) }}
+
+Simple test script to verify the generated agent works correctly.
+"""
+
+import asyncio
+import json
+from agent import {{ config.platform|snake_case }}_agent
+
+async def test_agent():
+    """Test the generated agent"""
+    print(f"Testing {{ config.platform }} Agent")
+    print("=" * 50)
+    
+    # Initialize agent
+    agent = {{ config.platform|snake_case }}_agent()
+    
+    # Test health check
+    print("\n1. Testing health check...")
+    try:
+        health = await agent.health_check()
+        print(f"✅ Health check: {health}")
+    except Exception as e:
+        print(f"❌ Health check failed: {e}")
+    
+    # Test discovery
+    print("\n2. Testing discovery...")
+    try:
+        discovery = await agent.discover_capabilities()
+        print(f"✅ Discovery: {json.dumps(discovery, indent=2)}")
+    except Exception as e:
+        print(f"❌ Discovery failed: {e}")
+    
+    # Test each tool
+    print("\n3. Testing tools...")
+    {% for tool in config.tools %}
+    print(f"\n   Testing {{ tool.name }}...")
+    try:
+        # Test with sample data
+        {% if tool.parameters %}
+        test_params = {
+            {% for param in tool.parameters %}
+            "{{ param.name }}": "test_{{ param.name }}"{% if not loop.last %},{% endif %}
+            {% endfor %}
+        }
+        result = await agent.{{ tool.name }}(**test_params)
+        {% else %}
+        result = await agent.{{ tool.name }}()
+        {% endif %}
+        print(f"   ✅ {{ tool.name }}: {result}")
+    except Exception as e:
+        print(f"   ❌ {{ tool.name }} failed: {e}")
+    
+    {% endfor %}
+    
+    print("\n" + "=" * 50)
+    print("Test completed!")
+
+if __name__ == "__main__":
+    asyncio.run(test_agent()) 

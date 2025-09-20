@@ -1,0 +1,235 @@
+"""
+{{ config.platform.title() }} Tools
+{{ "=" * (config.platform|length + 6) }}
+
+Tool implementations for {{ config.platform.title() }} integration.
+Each tool corresponds to a specific API capability.
+"""
+
+import logging
+from typing import Dict, Any, List, Optional, Union
+from api_client import {{ config.platform.title() }}Client, {{ config.platform.title() }}APIError
+
+logger = logging.getLogger(__name__)
+
+class {{ config.platform.title() }}Tools:
+    """
+    Collection of tools for {{ config.platform.title() }} operations
+    
+    Each method corresponds to a specific API capability and can be called
+    directly or through the agent's natural language processing.
+    """
+    
+    def __init__(self, api_client: {{ config.platform.title() }}Client):
+        """Initialize tools with API client"""
+        self.client = api_client
+        logger.info(f"{{ config.platform.title() }}Tools initialized with {{ config.tools|length }} tools")
+    
+    {% for tool in config.tools %}
+    async def {{ tool.name }}(self{% for param in tool.parameters %}{% if param.required %}, {{ param.name }}: {{ get_python_type(param.type) }}{% endif %}{% endfor %}{% for param in tool.parameters %}{% if not param.required %}, {{ param.name }}: Optional[{{ get_python_type(param.type) }}] = None{% endif %}{% endfor %}) -> Dict[str, Any]:
+        """
+        {{ tool.description }}
+        
+        {% if tool.parameters %}
+        Args:
+        {% for param in tool.parameters %}
+            {{ param.name }} ({{ get_python_type(param.type) }}{% if not param.required %}, optional{% endif %}): {{ param.description or 'No description provided' }}
+        {% endfor %}
+        {% endif %}
+        
+        Returns:
+            Dict[str, Any]: API response data
+            
+        Raises:
+            {{ config.platform.title() }}APIError: If the API request fails
+        """
+        try:
+            # Prepare request data
+            {% if tool.method.value in ['POST', 'PUT', 'PATCH'] %}
+            request_data = {}
+            {% for param in tool.parameters %}
+            {% if param.required %}
+            request_data["{{ param.name }}"] = {{ param.name }}
+            {% else %}
+            if {{ param.name }} is not None:
+                request_data["{{ param.name }}"] = {{ param.name }}
+            {% endif %}
+            {% endfor %}
+            {% endif %}
+            
+            # Handle URL parameters (for endpoints with {param} placeholders)
+            endpoint = "{{ tool.endpoint }}"
+            {% for param in tool.parameters %}
+            {% if '{' + param.name + '}' in tool.endpoint %}
+            if {{ param.name }} is not None:
+                endpoint = endpoint.replace("{{ '{' + param.name + '}' }}", str({{ param.name }}))
+            {% endif %}
+            {% endfor %}
+            
+            # Make API request
+            {% if tool.method.value == 'GET' %}
+            params = {}
+            {% for param in tool.parameters %}
+            {% if '{' + param.name + '}' not in tool.endpoint %}
+            {% if param.required %}
+            params["{{ param.name }}"] = {{ param.name }}
+            {% else %}
+            if {{ param.name }} is not None:
+                params["{{ param.name }}"] = {{ param.name }}
+            {% endif %}
+            {% endif %}
+            {% endfor %}
+            response = await self.client.get(endpoint, params=params if params else None)
+            {% elif tool.method.value in ['POST', 'PUT', 'PATCH'] %}
+            response = await self.client.{{ tool.method.value.lower() }}(endpoint, data=request_data)
+            {% elif tool.method.value == 'DELETE' %}
+            response = await self.client.delete(endpoint)
+            {% endif %}
+            
+            logger.info(f"{{ tool.name }} executed successfully")
+            return response
+            
+        except {{ config.platform.title() }}APIError as e:
+            logger.error(f"{{ tool.name }} failed: {e}")
+            raise
+        except Exception as e:
+            logger.error(f"Unexpected error in {{ tool.name }}: {e}")
+            raise {{ config.platform.title() }}APIError(f"Tool execution failed: {str(e)}")
+    
+    {% endfor %}
+    
+    def get_available_tools(self) -> List[Dict[str, Any]]:
+        """
+        Get list of available tools and their descriptions
+        
+        Returns:
+            List of tool information dictionaries
+        """
+        tools = []
+        {% for tool in config.tools %}
+        tools.append({
+            "name": "{{ tool.name }}",
+            "description": "{{ tool.description }}",
+            "method": "{{ tool.method.value }}",
+            "endpoint": "{{ tool.endpoint }}",
+            "parameters": [
+                {% for param in tool.parameters %}
+                {
+                    "name": "{{ param.name }}",
+                    "type": "{{ param.type.value }}",
+                    "description": "{{ param.description or 'No description' }}",
+                    "required": {{ param.required|lower }},
+                    {% if param.default_value is not none %}
+                    "default": {{ param.default_value|tojson }},
+                    {% endif %}
+                    {% if param.example is not none %}
+                    "example": {{ param.example|tojson }}
+                    {% endif %}
+                },
+                {% endfor %}
+            ],
+            "sample_prompts": {{ tool.sample_prompts|tojson }}
+        })
+        {% endfor %}
+        
+        return tools
+    
+    def validate_parameters(self, tool_name: str, parameters: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Validate parameters for a specific tool
+        
+        Args:
+            tool_name: Name of the tool
+            parameters: Parameters to validate
+            
+        Returns:
+            Validated and processed parameters
+            
+        Raises:
+            ValueError: If validation fails
+        """
+        tool_configs = {
+            {% for tool in config.tools %}
+            "{{ tool.name }}": {
+                "parameters": [
+                    {% for param in tool.parameters %}
+                    {
+                        "name": "{{ param.name }}",
+                        "type": "{{ param.type.value }}",
+                        "required": {{ param.required|lower }},
+                        {% if param.default_value is not none %}
+                        "default": {{ param.default_value|tojson }}
+                        {% endif %}
+                    },
+                    {% endfor %}
+                ]
+            },
+            {% endfor %}
+        }
+        
+        if tool_name not in tool_configs:
+            raise ValueError(f"Unknown tool: {tool_name}")
+        
+        tool_config = tool_configs[tool_name]
+        validated_params = {}
+        
+        # Check required parameters
+        for param_config in tool_config["parameters"]:
+            param_name = param_config["name"]
+            param_type = param_config["type"]
+            is_required = param_config["required"]
+            
+            if is_required and param_name not in parameters:
+                raise ValueError(f"Required parameter '{param_name}' missing for tool '{tool_name}'")
+            
+            if param_name in parameters:
+                # Basic type validation
+                value = parameters[param_name]
+                validated_params[param_name] = self._convert_parameter_type(value, param_type)
+            elif "default" in param_config:
+                validated_params[param_name] = param_config["default"]
+        
+        return validated_params
+    
+    def _convert_parameter_type(self, value: Any, param_type: str) -> Any:
+        """Convert parameter to the correct type"""
+        if param_type == "string":
+            return str(value)
+        elif param_type == "integer":
+            return int(value)
+        elif param_type == "boolean":
+            if isinstance(value, str):
+                return value.lower() in ['true', '1', 'yes', 'on']
+            return bool(value)
+        elif param_type == "array":
+            if isinstance(value, str):
+                # Try to parse as comma-separated values
+                return [item.strip() for item in value.split(',')]
+            elif isinstance(value, list):
+                return value
+            else:
+                return [value]
+        elif param_type == "object":
+            if isinstance(value, dict):
+                return value
+            elif isinstance(value, str):
+                # Try to parse as JSON
+                import json
+                try:
+                    return json.loads(value)
+                except json.JSONDecodeError:
+                    return {"value": value}
+            else:
+                return {"value": value}
+        else:
+            return value
+
+{% macro _get_python_type(param_type) -%}
+{%- if param_type.value == "string" -%}str
+{%- elif param_type.value == "integer" -%}int
+{%- elif param_type.value == "boolean" -%}bool
+{%- elif param_type.value == "array" -%}List[Any]
+{%- elif param_type.value == "object" -%}Dict[str, Any]
+{%- else -%}Any
+{%- endif -%}
+{%- endmacro %} 

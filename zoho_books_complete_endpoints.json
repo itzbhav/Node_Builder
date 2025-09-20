@@ -1,0 +1,821 @@
+{
+  "platform": "Zoho Books",
+  "total_endpoints": 113,
+  "endpoints": [
+    {
+      "endpoint": "/invoices",
+      "method": "GET",
+      "operation": "list_invoices",
+      "description": "List all invoices",
+      "category": "invoices"
+    },
+    {
+      "endpoint": "/invoices",
+      "method": "POST",
+      "operation": "create_invoic",
+      "description": "Create a new invoic",
+      "category": "invoices"
+    },
+    {
+      "endpoint": "/invoices/{invoic_id}",
+      "method": "GET",
+      "operation": "get_invoic",
+      "description": "Get invoic details",
+      "category": "invoices"
+    },
+    {
+      "endpoint": "/invoices/{invoic_id}",
+      "method": "PUT",
+      "operation": "update_invoic",
+      "description": "Update invoic",
+      "category": "invoices"
+    },
+    {
+      "endpoint": "/invoices/{invoic_id}",
+      "method": "DELETE",
+      "operation": "delete_invoic",
+      "description": "Delete invoic",
+      "category": "invoices"
+    },
+    {
+      "endpoint": "/invoices/{invoice_id}/status/sent",
+      "method": "POST",
+      "operation": "mark_invoice_sent",
+      "description": "Mark invoice as sent",
+      "category": "invoices"
+    },
+    {
+      "endpoint": "/invoices/{invoice_id}/email",
+      "method": "POST",
+      "operation": "email_invoice",
+      "description": "Email invoice to customer",
+      "category": "invoices"
+    },
+    {
+      "endpoint": "/invoices/{invoice_id}/status/void",
+      "method": "POST",
+      "operation": "void_invoice",
+      "description": "Void an invoice",
+      "category": "invoices"
+    },
+    {
+      "endpoint": "/estimates",
+      "method": "GET",
+      "operation": "list_estimates",
+      "description": "List all estimates",
+      "category": "estimates"
+    },
+    {
+      "endpoint": "/estimates",
+      "method": "POST",
+      "operation": "create_estimat",
+      "description": "Create a new estimat",
+      "category": "estimates"
+    },
+    {
+      "endpoint": "/estimates/{estimat_id}",
+      "method": "GET",
+      "operation": "get_estimat",
+      "description": "Get estimat details",
+      "category": "estimates"
+    },
+    {
+      "endpoint": "/estimates/{estimat_id}",
+      "method": "PUT",
+      "operation": "update_estimat",
+      "description": "Update estimat",
+      "category": "estimates"
+    },
+    {
+      "endpoint": "/estimates/{estimat_id}",
+      "method": "DELETE",
+      "operation": "delete_estimat",
+      "description": "Delete estimat",
+      "category": "estimates"
+    },
+    {
+      "endpoint": "/estimates/{estimate_id}/status/sent",
+      "method": "POST",
+      "operation": "mark_estimate_sent",
+      "description": "Mark estimate as sent",
+      "category": "estimates"
+    },
+    {
+      "endpoint": "/contacts",
+      "method": "GET",
+      "operation": "list_contacts",
+      "description": "List all contacts",
+      "category": "contacts"
+    },
+    {
+      "endpoint": "/contacts",
+      "method": "POST",
+      "operation": "create_contact",
+      "description": "Create a new contact",
+      "category": "contacts"
+    },
+    {
+      "endpoint": "/contacts/{contact_id}",
+      "method": "GET",
+      "operation": "get_contact",
+      "description": "Get contact details",
+      "category": "contacts"
+    },
+    {
+      "endpoint": "/contacts/{contact_id}",
+      "method": "PUT",
+      "operation": "update_contact",
+      "description": "Update contact",
+      "category": "contacts"
+    },
+    {
+      "endpoint": "/contacts/{contact_id}",
+      "method": "DELETE",
+      "operation": "delete_contact",
+      "description": "Delete contact",
+      "category": "contacts"
+    },
+    {
+      "endpoint": "/items",
+      "method": "GET",
+      "operation": "list_items",
+      "description": "List all items",
+      "category": "items"
+    },
+    {
+      "endpoint": "/items",
+      "method": "POST",
+      "operation": "create_item",
+      "description": "Create a new item",
+      "category": "items"
+    },
+    {
+      "endpoint": "/items/{item_id}",
+      "method": "GET",
+      "operation": "get_item",
+      "description": "Get item details",
+      "category": "items"
+    },
+    {
+      "endpoint": "/items/{item_id}",
+      "method": "PUT",
+      "operation": "update_item",
+      "description": "Update item",
+      "category": "items"
+    },
+    {
+      "endpoint": "/items/{item_id}",
+      "method": "DELETE",
+      "operation": "delete_item",
+      "description": "Delete item",
+      "category": "items"
+    },
+    {
+      "endpoint": "/bills",
+      "method": "GET",
+      "operation": "list_bills",
+      "description": "List all bills",
+      "category": "bills"
+    },
+    {
+      "endpoint": "/bills",
+      "method": "POST",
+      "operation": "create_bill",
+      "description": "Create a new bill",
+      "category": "bills"
+    },
+    {
+      "endpoint": "/bills/{bill_id}",
+      "method": "GET",
+      "operation": "get_bill",
+      "description": "Get bill details",
+      "category": "bills"
+    },
+    {
+      "endpoint": "/bills/{bill_id}",
+      "method": "PUT",
+      "operation": "update_bill",
+      "description": "Update bill",
+      "category": "bills"
+    },
+    {
+      "endpoint": "/bills/{bill_id}",
+      "method": "DELETE",
+      "operation": "delete_bill",
+      "description": "Delete bill",
+      "category": "bills"
+    },
+    {
+      "endpoint": "/expenses",
+      "method": "GET",
+      "operation": "list_expenses",
+      "description": "List all expenses",
+      "category": "expenses"
+    },
+    {
+      "endpoint": "/expenses",
+      "method": "POST",
+      "operation": "create_expens",
+      "description": "Create a new expens",
+      "category": "expenses"
+    },
+    {
+      "endpoint": "/expenses/{expens_id}",
+      "method": "GET",
+      "operation": "get_expens",
+      "description": "Get expens details",
+      "category": "expenses"
+    },
+    {
+      "endpoint": "/expenses/{expens_id}",
+      "method": "PUT",
+      "operation": "update_expens",
+      "description": "Update expens",
+      "category": "expenses"
+    },
+    {
+      "endpoint": "/expenses/{expens_id}",
+      "method": "DELETE",
+      "operation": "delete_expens",
+      "description": "Delete expens",
+      "category": "expenses"
+    },
+    {
+      "endpoint": "/bankaccounts",
+      "method": "GET",
+      "operation": "list_bankaccounts",
+      "description": "List all bankaccounts",
+      "category": "bankaccounts"
+    },
+    {
+      "endpoint": "/bankaccounts",
+      "method": "POST",
+      "operation": "create_bankaccount",
+      "description": "Create a new bankaccount",
+      "category": "bankaccounts"
+    },
+    {
+      "endpoint": "/bankaccounts/{bankaccount_id}",
+      "method": "GET",
+      "operation": "get_bankaccount",
+      "description": "Get bankaccount details",
+      "category": "bankaccounts"
+    },
+    {
+      "endpoint": "/bankaccounts/{bankaccount_id}",
+      "method": "PUT",
+      "operation": "update_bankaccount",
+      "description": "Update bankaccount",
+      "category": "bankaccounts"
+    },
+    {
+      "endpoint": "/bankaccounts/{bankaccount_id}",
+      "method": "DELETE",
+      "operation": "delete_bankaccount",
+      "description": "Delete bankaccount",
+      "category": "bankaccounts"
+    },
+    {
+      "endpoint": "/customerpayments",
+      "method": "GET",
+      "operation": "list_customerpayments",
+      "description": "List all customerpayments",
+      "category": "customerpayments"
+    },
+    {
+      "endpoint": "/customerpayments",
+      "method": "POST",
+      "operation": "create_customerpayment",
+      "description": "Create a new customerpayment",
+      "category": "customerpayments"
+    },
+    {
+      "endpoint": "/customerpayments/{customerpayment_id}",
+      "method": "GET",
+      "operation": "get_customerpayment",
+      "description": "Get customerpayment details",
+      "category": "customerpayments"
+    },
+    {
+      "endpoint": "/customerpayments/{customerpayment_id}",
+      "method": "PUT",
+      "operation": "update_customerpayment",
+      "description": "Update customerpayment",
+      "category": "customerpayments"
+    },
+    {
+      "endpoint": "/customerpayments/{customerpayment_id}",
+      "method": "DELETE",
+      "operation": "delete_customerpayment",
+      "description": "Delete customerpayment",
+      "category": "customerpayments"
+    },
+    {
+      "endpoint": "/reports",
+      "method": "GET",
+      "operation": "list_reports",
+      "description": "List all reports",
+      "category": "reports"
+    },
+    {
+      "endpoint": "/reports",
+      "method": "POST",
+      "operation": "create_report",
+      "description": "Create a new report",
+      "category": "reports"
+    },
+    {
+      "endpoint": "/reports/{report_id}",
+      "method": "GET",
+      "operation": "get_report",
+      "description": "Get report details",
+      "category": "reports"
+    },
+    {
+      "endpoint": "/reports/{report_id}",
+      "method": "PUT",
+      "operation": "update_report",
+      "description": "Update report",
+      "category": "reports"
+    },
+    {
+      "endpoint": "/reports/{report_id}",
+      "method": "DELETE",
+      "operation": "delete_report",
+      "description": "Delete report",
+      "category": "reports"
+    },
+    {
+      "endpoint": "/reports/balancesheet",
+      "method": "GET",
+      "operation": "get_balance_sheet",
+      "description": "Get balance sheet",
+      "category": "reports"
+    },
+    {
+      "endpoint": "/reports/profitandloss",
+      "method": "GET",
+      "operation": "get_profit_loss",
+      "description": "Get profit & loss report",
+      "category": "reports"
+    },
+    {
+      "endpoint": "/reports/cashflow",
+      "method": "GET",
+      "operation": "get_cash_flow",
+      "description": "Get cash flow statement",
+      "category": "reports"
+    },
+    {
+      "endpoint": "/reports/trialbalance",
+      "method": "GET",
+      "operation": "get_trial_balance",
+      "description": "Get trial balance",
+      "category": "reports"
+    },
+    {
+      "endpoint": "/taxes",
+      "method": "GET",
+      "operation": "list_taxes",
+      "description": "List all taxes",
+      "category": "taxes"
+    },
+    {
+      "endpoint": "/taxes",
+      "method": "POST",
+      "operation": "create_tax",
+      "description": "Create a new tax",
+      "category": "taxes"
+    },
+    {
+      "endpoint": "/taxes/{tax_id}",
+      "method": "GET",
+      "operation": "get_tax",
+      "description": "Get tax details",
+      "category": "taxes"
+    },
+    {
+      "endpoint": "/taxes/{tax_id}",
+      "method": "PUT",
+      "operation": "update_tax",
+      "description": "Update tax",
+      "category": "taxes"
+    },
+    {
+      "endpoint": "/taxes/{tax_id}",
+      "method": "DELETE",
+      "operation": "delete_tax",
+      "description": "Delete tax",
+      "category": "taxes"
+    },
+    {
+      "endpoint": "/purchaseorders",
+      "method": "GET",
+      "operation": "list_purchaseorders",
+      "description": "List all purchaseorders",
+      "category": "purchaseorders"
+    },
+    {
+      "endpoint": "/purchaseorders",
+      "method": "POST",
+      "operation": "create_purchaseorder",
+      "description": "Create a new purchaseorder",
+      "category": "purchaseorders"
+    },
+    {
+      "endpoint": "/purchaseorders/{purchaseorder_id}",
+      "method": "GET",
+      "operation": "get_purchaseorder",
+      "description": "Get purchaseorder details",
+      "category": "purchaseorders"
+    },
+    {
+      "endpoint": "/purchaseorders/{purchaseorder_id}",
+      "method": "PUT",
+      "operation": "update_purchaseorder",
+      "description": "Update purchaseorder",
+      "category": "purchaseorders"
+    },
+    {
+      "endpoint": "/purchaseorders/{purchaseorder_id}",
+      "method": "DELETE",
+      "operation": "delete_purchaseorder",
+      "description": "Delete purchaseorder",
+      "category": "purchaseorders"
+    },
+    {
+      "endpoint": "/salesorders",
+      "method": "GET",
+      "operation": "list_salesorders",
+      "description": "List all salesorders",
+      "category": "salesorders"
+    },
+    {
+      "endpoint": "/salesorders",
+      "method": "POST",
+      "operation": "create_salesorder",
+      "description": "Create a new salesorder",
+      "category": "salesorders"
+    },
+    {
+      "endpoint": "/salesorders/{salesorder_id}",
+      "method": "GET",
+      "operation": "get_salesorder",
+      "description": "Get salesorder details",
+      "category": "salesorders"
+    },
+    {
+      "endpoint": "/salesorders/{salesorder_id}",
+      "method": "PUT",
+      "operation": "update_salesorder",
+      "description": "Update salesorder",
+      "category": "salesorders"
+    },
+    {
+      "endpoint": "/salesorders/{salesorder_id}",
+      "method": "DELETE",
+      "operation": "delete_salesorder",
+      "description": "Delete salesorder",
+      "category": "salesorders"
+    },
+    {
+      "endpoint": "/creditnotes",
+      "method": "GET",
+      "operation": "list_creditnotes",
+      "description": "List all creditnotes",
+      "category": "creditnotes"
+    },
+    {
+      "endpoint": "/creditnotes",
+      "method": "POST",
+      "operation": "create_creditnot",
+      "description": "Create a new creditnot",
+      "category": "creditnotes"
+    },
+    {
+      "endpoint": "/creditnotes/{creditnot_id}",
+      "method": "GET",
+      "operation": "get_creditnot",
+      "description": "Get creditnot details",
+      "category": "creditnotes"
+    },
+    {
+      "endpoint": "/creditnotes/{creditnot_id}",
+      "method": "PUT",
+      "operation": "update_creditnot",
+      "description": "Update creditnot",
+      "category": "creditnotes"
+    },
+    {
+      "endpoint": "/creditnotes/{creditnot_id}",
+      "method": "DELETE",
+      "operation": "delete_creditnot",
+      "description": "Delete creditnot",
+      "category": "creditnotes"
+    },
+    {
+      "endpoint": "/journals",
+      "method": "GET",
+      "operation": "list_journals",
+      "description": "List all journals",
+      "category": "journals"
+    },
+    {
+      "endpoint": "/journals",
+      "method": "POST",
+      "operation": "create_journal",
+      "description": "Create a new journal",
+      "category": "journals"
+    },
+    {
+      "endpoint": "/journals/{journal_id}",
+      "method": "GET",
+      "operation": "get_journal",
+      "description": "Get journal details",
+      "category": "journals"
+    },
+    {
+      "endpoint": "/journals/{journal_id}",
+      "method": "PUT",
+      "operation": "update_journal",
+      "description": "Update journal",
+      "category": "journals"
+    },
+    {
+      "endpoint": "/journals/{journal_id}",
+      "method": "DELETE",
+      "operation": "delete_journal",
+      "description": "Delete journal",
+      "category": "journals"
+    },
+    {
+      "endpoint": "/chartofaccounts",
+      "method": "GET",
+      "operation": "list_chartofaccounts",
+      "description": "List all chartofaccounts",
+      "category": "chartofaccounts"
+    },
+    {
+      "endpoint": "/chartofaccounts",
+      "method": "POST",
+      "operation": "create_chartofaccount",
+      "description": "Create a new chartofaccount",
+      "category": "chartofaccounts"
+    },
+    {
+      "endpoint": "/chartofaccounts/{chartofaccount_id}",
+      "method": "GET",
+      "operation": "get_chartofaccount",
+      "description": "Get chartofaccount details",
+      "category": "chartofaccounts"
+    },
+    {
+      "endpoint": "/chartofaccounts/{chartofaccount_id}",
+      "method": "PUT",
+      "operation": "update_chartofaccount",
+      "description": "Update chartofaccount",
+      "category": "chartofaccounts"
+    },
+    {
+      "endpoint": "/chartofaccounts/{chartofaccount_id}",
+      "method": "DELETE",
+      "operation": "delete_chartofaccount",
+      "description": "Delete chartofaccount",
+      "category": "chartofaccounts"
+    },
+    {
+      "endpoint": "/projects",
+      "method": "GET",
+      "operation": "list_projects",
+      "description": "List all projects",
+      "category": "projects"
+    },
+    {
+      "endpoint": "/projects",
+      "method": "POST",
+      "operation": "create_project",
+      "description": "Create a new project",
+      "category": "projects"
+    },
+    {
+      "endpoint": "/projects/{project_id}",
+      "method": "GET",
+      "operation": "get_project",
+      "description": "Get project details",
+      "category": "projects"
+    },
+    {
+      "endpoint": "/projects/{project_id}",
+      "method": "PUT",
+      "operation": "update_project",
+      "description": "Update project",
+      "category": "projects"
+    },
+    {
+      "endpoint": "/projects/{project_id}",
+      "method": "DELETE",
+      "operation": "delete_project",
+      "description": "Delete project",
+      "category": "projects"
+    },
+    {
+      "endpoint": "/recurringinvoices",
+      "method": "GET",
+      "operation": "list_recurringinvoices",
+      "description": "List all recurringinvoices",
+      "category": "recurringinvoices"
+    },
+    {
+      "endpoint": "/recurringinvoices",
+      "method": "POST",
+      "operation": "create_recurringinvoic",
+      "description": "Create a new recurringinvoic",
+      "category": "recurringinvoices"
+    },
+    {
+      "endpoint": "/recurringinvoices/{recurringinvoic_id}",
+      "method": "GET",
+      "operation": "get_recurringinvoic",
+      "description": "Get recurringinvoic details",
+      "category": "recurringinvoices"
+    },
+    {
+      "endpoint": "/recurringinvoices/{recurringinvoic_id}",
+      "method": "PUT",
+      "operation": "update_recurringinvoic",
+      "description": "Update recurringinvoic",
+      "category": "recurringinvoices"
+    },
+    {
+      "endpoint": "/recurringinvoices/{recurringinvoic_id}",
+      "method": "DELETE",
+      "operation": "delete_recurringinvoic",
+      "description": "Delete recurringinvoic",
+      "category": "recurringinvoices"
+    },
+    {
+      "endpoint": "/vendors",
+      "method": "GET",
+      "operation": "list_vendors",
+      "description": "List all vendors",
+      "category": "vendors"
+    },
+    {
+      "endpoint": "/vendors",
+      "method": "POST",
+      "operation": "create_vendor",
+      "description": "Create a new vendor",
+      "category": "vendors"
+    },
+    {
+      "endpoint": "/vendors/{vendor_id}",
+      "method": "GET",
+      "operation": "get_vendor",
+      "description": "Get vendor details",
+      "category": "vendors"
+    },
+    {
+      "endpoint": "/vendors/{vendor_id}",
+      "method": "PUT",
+      "operation": "update_vendor",
+      "description": "Update vendor",
+      "category": "vendors"
+    },
+    {
+      "endpoint": "/vendors/{vendor_id}",
+      "method": "DELETE",
+      "operation": "delete_vendor",
+      "description": "Delete vendor",
+      "category": "vendors"
+    },
+    {
+      "endpoint": "/timesheets",
+      "method": "GET",
+      "operation": "list_timesheets",
+      "description": "List all timesheets",
+      "category": "timesheets"
+    },
+    {
+      "endpoint": "/timesheets",
+      "method": "POST",
+      "operation": "create_timesheet",
+      "description": "Create a new timesheet",
+      "category": "timesheets"
+    },
+    {
+      "endpoint": "/timesheets/{timesheet_id}",
+      "method": "GET",
+      "operation": "get_timesheet",
+      "description": "Get timesheet details",
+      "category": "timesheets"
+    },
+    {
+      "endpoint": "/timesheets/{timesheet_id}",
+      "method": "PUT",
+      "operation": "update_timesheet",
+      "description": "Update timesheet",
+      "category": "timesheets"
+    },
+    {
+      "endpoint": "/timesheets/{timesheet_id}",
+      "method": "DELETE",
+      "operation": "delete_timesheet",
+      "description": "Delete timesheet",
+      "category": "timesheets"
+    },
+    {
+      "endpoint": "/retainerinvoices",
+      "method": "GET",
+      "operation": "list_retainerinvoices",
+      "description": "List all retainerinvoices",
+      "category": "retainerinvoices"
+    },
+    {
+      "endpoint": "/retainerinvoices",
+      "method": "POST",
+      "operation": "create_retainerinvoic",
+      "description": "Create a new retainerinvoic",
+      "category": "retainerinvoices"
+    },
+    {
+      "endpoint": "/retainerinvoices/{retainerinvoic_id}",
+      "method": "GET",
+      "operation": "get_retainerinvoic",
+      "description": "Get retainerinvoic details",
+      "category": "retainerinvoices"
+    },
+    {
+      "endpoint": "/retainerinvoices/{retainerinvoic_id}",
+      "method": "PUT",
+      "operation": "update_retainerinvoic",
+      "description": "Update retainerinvoic",
+      "category": "retainerinvoices"
+    },
+    {
+      "endpoint": "/retainerinvoices/{retainerinvoic_id}",
+      "method": "DELETE",
+      "operation": "delete_retainerinvoic",
+      "description": "Delete retainerinvoic",
+      "category": "retainerinvoices"
+    },
+    {
+      "endpoint": "/warehouses",
+      "method": "GET",
+      "operation": "list_warehouses",
+      "description": "List all warehouses",
+      "category": "warehouses"
+    },
+    {
+      "endpoint": "/warehouses",
+      "method": "POST",
+      "operation": "create_warehous",
+      "description": "Create a new warehous",
+      "category": "warehouses"
+    },
+    {
+      "endpoint": "/warehouses/{warehous_id}",
+      "method": "GET",
+      "operation": "get_warehous",
+      "description": "Get warehous details",
+      "category": "warehouses"
+    },
+    {
+      "endpoint": "/warehouses/{warehous_id}",
+      "method": "PUT",
+      "operation": "update_warehous",
+      "description": "Update warehous",
+      "category": "warehouses"
+    },
+    {
+      "endpoint": "/warehouses/{warehous_id}",
+      "method": "DELETE",
+      "operation": "delete_warehous",
+      "description": "Delete warehous",
+      "category": "warehouses"
+    }
+  ],
+  "categories": [
+    "invoices",
+    "estimates",
+    "contacts",
+    "items",
+    "bills",
+    "expenses",
+    "bankaccounts",
+    "customerpayments",
+    "reports",
+    "taxes",
+    "purchaseorders",
+    "salesorders",
+    "creditnotes",
+    "journals",
+    "chartofaccounts",
+    "projects",
+    "recurringinvoices",
+    "vendors",
+    "timesheets",
+    "retainerinvoices",
+    "warehouses"
+  ],
+  "extraction_method": "generated_comprehensive"
+}

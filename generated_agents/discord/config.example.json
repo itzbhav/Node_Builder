@@ -1,0 +1,6 @@
+{
+  "api_token": "your_discord_api_token",
+  "operation": "send_message",
+  "retry_attempts": 3,
+  "timeout_seconds": 30
+}

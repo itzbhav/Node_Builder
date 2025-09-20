@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Frontend Display</title>
+    <script>
+        // Test what the backend is actually returning
+        async function testBackend() {
+            const response = await fetch('http://localhost:8000/api/platforms/custom/capabilities', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ platform_name: 'Slack' })
+            });
+            
+            const data = await response.json();
+            console.log('Backend response:', data);
+            
+            // Display first 10 capabilities
+            const container = document.getElementById('results');
+            container.innerHTML = '<h2>Backend Response:</h2>';
+            
+            if (data.capabilities) {
+                container.innerHTML += `<p>Total: ${data.capabilities.length} capabilities</p>`;
+                
+                data.capabilities.slice(0, 10).forEach((cap, i) => {
+                    container.innerHTML += `
+                        <div style="border: 1px solid #ccc; padding: 10px; margin: 5px;">
+                            <strong>${i + 1}. ${cap.name || 'NO NAME'}</strong><br>
+                            ID: ${cap.id || 'NO ID'}<br>
+                            Operation: ${cap.operation || 'NO OP'}<br>
+                            Endpoint: ${cap.endpoint}<br>
+                            Description: ${cap.description}
+                        </div>
+                    `;
+                });
+            }
+        }
+        
+        window.onload = testBackend;
+    </script>
+</head>
+<body>
+    <h1>Test Frontend Display Names</h1>
+    <div id="results">Loading...</div>
+</body>
+</html>

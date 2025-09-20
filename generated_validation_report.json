@@ -1,0 +1,10 @@
+{
+  "valid": true,
+  "checks": {
+    "operations_in_registry": 10,
+    "operations_in_json": 10,
+    "operations_in_dispatcher": 10,
+    "all_uniform": true
+  },
+  "errors": []
+}

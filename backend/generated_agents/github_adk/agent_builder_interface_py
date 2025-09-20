@@ -1,0 +1,114 @@
+"""
+Github Agent Builder Interface - Agent Builder compatibility layer
+"""
+
+import requests
+import json
+from typing import Dict, Any, List, Optional
+from .config import GithubConfig
+
+class GithubAgentBuilderInterface:
+    """Agent Builder interface for GitHub platform"""
+    
+    def __init__(self, config: GithubConfig):
+        self.config = config
+        self.settings = config.get_agent_builder_settings()
+        self.session = requests.Session()
+        
+        if self.settings["api_key"]:
+            self.session.headers.update({
+                "Authorization": f"Bearer {self.settings['api_key']}",
+                "Content-Type": "application/json"
+            })
+    
+    def register_actions(self, agent_instance) -> Dict[str, Any]:
+        """Register actions with Agent Builder platform"""
+        try:
+            actions = agent_instance.get_agent_builder_actions()
+            
+            payload = {
+                "platform": "GitHub",
+                "actions": actions,
+                "endpoint": f"{self.settings['endpoint_url']}/register"
+            }
+            
+            response = self.session.post(
+                f"{self.settings['endpoint_url']}/register",
+                json=payload,
+                timeout=self.settings["timeout"]
+            )
+            
+            if response.status_code == 200:
+                return {
+                    "success": True,
+                    "message": f"Successfully registered {len(actions)} actions",
+                    "data": response.json()
+                }
+            else:
+                return {
+                    "success": False,
+                    "message": f"Failed to register actions: {response.status_code}",
+                    "error": response.text
+                }
+                
+        except Exception as e:
+            return {
+                "success": False,
+                "message": f"Error registering actions: {str(e)}",
+                "error": str(e)
+            }
+    
+    def execute_action(self, action: str, action_data: Dict[str, Any], agent_instance) -> Dict[str, Any]:
+        """Execute action through Agent Builder interface"""
+        try:
+            # Execute action using agent instance
+            result = agent_instance.execute_agent_builder_action(action, action_data)
+            
+            # Send result to Agent Builder platform
+            if self.settings["enabled"]:
+                self._send_result_to_agent_builder(action, result)
+            
+            return result
+            
+        except Exception as e:
+            return {
+                "success": False,
+                "action": action,
+                "error": str(e),
+                "message": f"Failed to execute action {action}"
+            }
+    
+    def _send_result_to_agent_builder(self, action: str, result: Dict[str, Any]):
+        """Send result to Agent Builder platform"""
+        try:
+            payload = {
+                "action": action,
+                "result": result,
+                "timestamp": datetime.now().isoformat()
+            }
+            
+            self.session.post(
+                f"{self.settings['endpoint_url']}/result",
+                json=payload,
+                timeout=self.settings["timeout"]
+            )
+        except Exception as e:
+            # Log error but don't fail the main operation
+            print(f"Failed to send result to Agent Builder: {str(e)}")
+    
+    def get_available_actions(self) -> List[Dict[str, Any]]:
+        """Get available actions from Agent Builder platform"""
+        try:
+            response = self.session.get(
+                f"{self.settings['endpoint_url']}/actions",
+                timeout=self.settings["timeout"]
+            )
+            
+            if response.status_code == 200:
+                return response.json()
+            else:
+                return []
+                
+        except Exception as e:
+            print(f"Failed to get actions from Agent Builder: {str(e)}")
+            return []

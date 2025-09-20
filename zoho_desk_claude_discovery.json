@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "platform": "Zoho Desk",
+  "documentation_url": "https://desk.zoho.in/DeskAPIDocument",
+  "base_url": "https://desk.zoho.in/api/v1",
+  "endpoints": [],
+  "total_endpoints": 0,
+  "discovery_method": "claude_powered",
+  "discovered_at": "2025-08-21T10:26:55.499274"
+}

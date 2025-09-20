@@ -1,0 +1,30 @@
+[
+  {
+    "name": "list_items",
+    "description": "GET /api/v1/items. This operation uses GET method on endpoint /api/v1/items. Optional parameters: page_size, start_cursor. Category: General. Use pagination parameters for large result sets",
+    "action": "Lists all items",
+    "expected_output": "Array of items objects with IDs, names, and metadata",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "create_items",
+    "description": "POST /api/v1/items. This operation uses POST method on endpoint /api/v1/items. Optional parameters: properties. Category: General. Ensure all required fields are provided in the request body",
+    "action": "Creates new items",
+    "expected_output": "Created item object with generated ID and confirmation details",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  },
+  {
+    "name": "get_items",
+    "description": "GET /api/v1/items/{id}. This operation uses GET method on endpoint /api/v1/items/{id}. Optional parameters: id. Category: General",
+    "action": "Fetches specific items",
+    "expected_output": "Item object with full details, properties, and timestamps",
+    "parameters": {
+      "id": "string - Id identifier"
+    }
+  }
+]

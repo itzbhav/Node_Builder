@@ -1,0 +1,45 @@
+# {{ config.name }} - Generated Agent Requirements
+# Platform: {{ config.platform }}
+# Generated at: {{ timestamp() }}
+
+# Core dependencies
+requests>=2.31.0
+{% if options.framework == "flask" %}
+flask>=2.3.0
+flask-cors>=4.0.0
+{% else %}
+fastapi>=0.104.0
+uvicorn>=0.24.0
+{% endif %}
+
+# Authentication and security
+python-dotenv>=1.0.0
+
+# Optional dependencies based on platform
+{% if config.platform == "notion" %}
+# Notion-specific packages (if needed)
+{% elif config.platform == "slack" %}
+# Slack-specific packages (if needed)
+slack-sdk>=3.21.0
+{% elif config.platform == "gmail" %}
+# Gmail-specific packages
+google-auth>=2.17.0
+google-auth-oauthlib>=1.0.0
+google-auth-httplib2>=0.1.0
+google-api-python-client>=2.88.0
+{% elif config.platform == "github" %}
+# GitHub-specific packages (if needed)
+PyGithub>=1.58.0
+{% endif %}
+
+# Development and testing (optional)
+{% if options.include_tests %}
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-mock>=3.11.0
+{% endif %}
+
+def timestamp():
+    """Helper function for timestamp"""
+    from datetime import datetime
+    return datetime.now().isoformat() 

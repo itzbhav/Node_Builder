@@ -1,0 +1,253 @@
+"""
+{{ config.platform.title() }} API Client
+{{ "=" * (config.platform|length + 11) }}
+
+HTTP client for {{ config.platform.title() }} API integration.
+Handles authentication, requests, and response parsing.
+"""
+
+import os
+import requests
+import logging
+from typing import Dict, Any, Optional, Union
+from urllib.parse import urljoin
+
+logger = logging.getLogger(__name__)
+
+class {{ config.platform.title() }}Client:
+    """
+    HTTP client for {{ config.platform.title() }} API
+    
+    Handles:
+    - Authentication ({{ config.auth.type }})
+    - Request/response processing
+    - Error handling
+    - Rate limiting (if needed)
+    """
+    
+    def __init__(self, config: Dict[str, Any]):
+        """Initialize the API client"""
+        self.config = config
+        self.base_url = config["base_url"]
+        self.session = requests.Session()
+        
+        # Set up authentication
+        self._setup_auth()
+        
+        # Set default headers
+        self._setup_headers()
+        
+        logger.info(f"{{ config.platform.title() }}Client initialized for {self.base_url}")
+    
+    def _setup_auth(self):
+        """Configure authentication for the session"""
+        auth_config = self.config["auth"]
+        auth_type = auth_config["type"]
+        
+        {% if config.auth.type.value == "bearer" %}
+        if auth_type == "bearer":
+            token = self._get_token(auth_config.get("token_var", "{{ config.auth.token_var or (config.platform.upper() + '_TOKEN') }}"))
+            if token:
+                self.session.headers.update({"Authorization": f"Bearer {token}"})
+            else:
+                raise ValueError(f"{{ config.platform.title() }} token not found in environment variables")
+        {% endif %}
+        
+        {% if config.auth.type.value == "api_key" %}
+        elif auth_type == "api_key":
+            api_key = self._get_token(auth_config.get("token_var", "{{ config.auth.token_var or (config.platform.upper() + '_API_KEY') }}"))
+            header_name = auth_config.get("header_name", "X-API-Key")
+            if api_key:
+                self.session.headers.update({header_name: api_key})
+            else:
+                raise ValueError(f"{{ config.platform.title() }} API key not found in environment variables")
+        {% endif %}
+        
+        {% if config.auth.type.value == "basic" %}
+        elif auth_type == "basic":
+            username = os.getenv("{{ config.platform.upper() }}_USERNAME")
+            password = os.getenv("{{ config.platform.upper() }}_PASSWORD")
+            if username and password:
+                self.session.auth = (username, password)
+            else:
+                raise ValueError("Username/password not found in environment variables")
+        {% endif %}
+        
+        {% if config.auth.type.value == "oauth2" %}
+        elif auth_type == "oauth2":
+            # OAuth2 implementation would be more complex
+            # This is a simplified version
+            access_token = self._get_token(auth_config.get("token_var", "{{ config.platform.upper() }}_ACCESS_TOKEN"))
+            if access_token:
+                self.session.headers.update({"Authorization": f"Bearer {access_token}"})
+            else:
+                raise ValueError(f"{{ config.platform.title() }} access token not found")
+        {% endif %}
+    
+    def _setup_headers(self):
+        """Set up default headers"""
+        default_headers = {
+            "Content-Type": "application/json",
+            "User-Agent": "{{ config.name }}/{{ config.version }}"
+        }
+        
+        # Add platform-specific headers
+        {% for header_name, header_value in config.headers.items() %}
+        default_headers["{{ header_name }}"] = "{{ header_value }}"
+        {% endfor %}
+        
+        self.session.headers.update(default_headers)
+    
+    def _get_token(self, var_name: str) -> Optional[str]:
+        """Get authentication token from environment variables"""
+        token = os.getenv(var_name)
+        if not token:
+            logger.warning(f"Environment variable {var_name} not found")
+        return token
+    
+    def _build_url(self, endpoint: str) -> str:
+        """Build full URL from endpoint"""
+        return urljoin(self.base_url, endpoint.lstrip('/'))
+    
+    async def request(
+        self, 
+        method: str, 
+        endpoint: str, 
+        data: Optional[Dict[str, Any]] = None,
+        params: Optional[Dict[str, Any]] = None,
+        headers: Optional[Dict[str, str]] = None
+    ) -> Dict[str, Any]:
+        """
+        Make HTTP request to the API
+        
+        Args:
+            method: HTTP method (GET, POST, PUT, DELETE, etc.)
+            endpoint: API endpoint path
+            data: Request body data
+            params: URL query parameters
+            headers: Additional headers
+            
+        Returns:
+            Response data as dictionary
+        """
+        url = self._build_url(endpoint)
+        
+        # Merge additional headers
+        request_headers = self.session.headers.copy()
+        if headers:
+            request_headers.update(headers)
+        
+        try:
+            logger.debug(f"Making {method} request to {url}")
+            
+            response = self.session.request(
+                method=method,
+                url=url,
+                json=data if method.upper() != 'GET' else None,
+                params=params,
+                headers=request_headers,
+                timeout=30
+            )
+            
+            # Handle response
+            return self._handle_response(response)
+            
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Request failed: {str(e)}")
+            raise {{ config.platform.title() }}APIError(f"Request failed: {str(e)}")
+    
+    def _handle_response(self, response: requests.Response) -> Dict[str, Any]:
+        """Handle API response and errors"""
+        try:
+            # Check for HTTP errors
+            response.raise_for_status()
+            
+            # Try to parse JSON response
+            if response.content:
+                return response.json()
+            else:
+                return {"success": True, "status": response.status_code}
+                
+        except requests.exceptions.HTTPError as e:
+            # Handle HTTP errors
+            error_data = self._extract_error_details(response)
+            logger.error(f"HTTP error {response.status_code}: {error_data}")
+            raise {{ config.platform.title() }}APIError(
+                f"HTTP {response.status_code}: {error_data}",
+                status_code=response.status_code,
+                response=error_data
+            )
+        except ValueError as e:
+            # Handle JSON parsing errors
+            logger.error(f"Invalid JSON response: {e}")
+            raise {{ config.platform.title() }}APIError(f"Invalid JSON response: {e}")
+    
+    def _extract_error_details(self, response: requests.Response) -> str:
+        """Extract error details from response"""
+        try:
+            error_data = response.json()
+            # Platform-specific error message extraction
+            {% if config.platform == "notion" %}
+            return error_data.get("message", str(error_data))
+            {% elif config.platform == "slack" %}
+            return error_data.get("error", str(error_data))
+            {% elif config.platform == "github" %}
+            return error_data.get("message", str(error_data))
+            {% else %}
+            return error_data.get("error", error_data.get("message", str(error_data)))
+            {% endif %}
+        except:
+            return response.text or f"HTTP {response.status_code}"
+    
+    def test_connection(self) -> bool:
+        """Test API connection and authentication"""
+        try:
+            # Platform-specific health check endpoints
+            {% if config.platform == "notion" %}
+            # Notion doesn't have a dedicated health endpoint, try listing users
+            response = self.session.get(self._build_url("/v1/users"), timeout=10)
+            {% elif config.platform == "slack" %}
+            # Slack auth test
+            response = self.session.get(self._build_url("/auth.test"), timeout=10)
+            {% elif config.platform == "github" %}
+            # GitHub user endpoint
+            response = self.session.get(self._build_url("/user"), timeout=10)
+            {% else %}
+            # Generic health check - try the base URL
+            response = self.session.get(self.base_url, timeout=10)
+            {% endif %}
+            
+            return response.status_code in [200, 201]
+            
+        except Exception as e:
+            logger.warning(f"Connection test failed: {e}")
+            return False
+    
+    # Convenience methods for common HTTP operations
+    async def get(self, endpoint: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """Make GET request"""
+        return await self.request("GET", endpoint, params=params)
+    
+    async def post(self, endpoint: str, data: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """Make POST request"""
+        return await self.request("POST", endpoint, data=data)
+    
+    async def put(self, endpoint: str, data: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """Make PUT request"""
+        return await self.request("PUT", endpoint, data=data)
+    
+    async def patch(self, endpoint: str, data: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """Make PATCH request"""
+        return await self.request("PATCH", endpoint, data=data)
+    
+    async def delete(self, endpoint: str) -> Dict[str, Any]:
+        """Make DELETE request"""
+        return await self.request("DELETE", endpoint)
+
+class {{ config.platform.title() }}APIError(Exception):
+    """Custom exception for {{ config.platform.title() }} API errors"""
+    
+    def __init__(self, message: str, status_code: Optional[int] = None, response: Optional[Dict[str, Any]] = None):
+        super().__init__(message)
+        self.status_code = status_code
+        self.response = response 

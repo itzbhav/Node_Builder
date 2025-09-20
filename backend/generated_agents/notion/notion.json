@@ -1,0 +1,385 @@
+[
+  {
+    "name": "list_users",
+    "description": "Retrieve all users in the Notion workspace with filtering and pagination support. Returns comprehensive users data including metadata and relationships.",
+    "action": "Lists all users",
+    "expected_output": "Array of users objects with IDs, names, metadata, timestamps, and relationship information",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve per page (default: 100, max: 1000)",
+      "start_cursor": "string - Pagination cursor for retrieving next page of results"
+    }
+  },
+  {
+    "name": "get_user",
+    "description": "Get detailed information for a specific user including all properties, relationships, and metadata from Notion.",
+    "action": "Fetches specific user details",
+    "expected_output": "User object with full properties, timestamps, permissions, and relationship data",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "create_user",
+    "description": "Create new user with custom properties and data. Generates new user in Notion with proper validation and structure.",
+    "action": "Creates new user",
+    "expected_output": "Created user object with generated ID, properties, creation timestamps, and confirmation",
+    "parameters": {
+      "email": "string - User email address for account creation",
+      "name": "string - Full name of the user"
+    }
+  },
+  {
+    "name": "update_user",
+    "description": "Modify existing user properties and data in Notion. Updates user while preserving relationships and history.",
+    "action": "Updates user properties",
+    "expected_output": "Updated user object with modified properties, new timestamps, and change confirmation",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)",
+      "properties": "object - Properties to update on the resource"
+    }
+  },
+  {
+    "name": "delete_user",
+    "description": "Remove user from Notion system. Permanently deletes user and associated data with proper cleanup.",
+    "action": "Deletes user",
+    "expected_output": "Confirmation of user deletion with status, timestamp, and cleanup details",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "activate_user",
+    "description": "POST /api/v1/users/{id}/activate operation with comprehensive Notion functionality and proper data handling.",
+    "action": "Executes activate user",
+    "expected_output": "API response with operation results, metadata, and status information",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "deactivate_user",
+    "description": "POST /api/v1/users/{id}/deactivate operation with comprehensive Notion functionality and proper data handling.",
+    "action": "Executes deactivate user",
+    "expected_output": "API response with operation results, metadata, and status information",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "list_organizations",
+    "description": "Retrieve all organizations in the Notion workspace with filtering and pagination support. Returns comprehensive organizations data including metadata and relationships.",
+    "action": "Lists all organizations",
+    "expected_output": "Array of organizations objects with IDs, names, metadata, timestamps, and relationship information",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve per page (default: 100, max: 1000)",
+      "start_cursor": "string - Pagination cursor for retrieving next page of results"
+    }
+  },
+  {
+    "name": "get_organization",
+    "description": "Get detailed information for a specific organization including all properties, relationships, and metadata from Notion.",
+    "action": "Fetches specific organization details",
+    "expected_output": "Organization object with full properties, timestamps, permissions, and relationship data",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "create_organization",
+    "description": "Create new organization with custom properties and data. Generates new organization in Notion with proper validation and structure.",
+    "action": "Creates new organization",
+    "expected_output": "Created organization object with generated ID, properties, creation timestamps, and confirmation",
+    "parameters": {
+      "properties": "object - Properties and data for the new resource",
+      "title": "string - Title or name for the new resource"
+    }
+  },
+  {
+    "name": "update_organization",
+    "description": "Modify existing organization properties and data in Notion. Updates organization while preserving relationships and history.",
+    "action": "Updates organization properties",
+    "expected_output": "Updated organization object with modified properties, new timestamps, and change confirmation",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)",
+      "properties": "object - Properties to update on the resource"
+    }
+  },
+  {
+    "name": "delete_organization",
+    "description": "Remove organization from Notion system. Permanently deletes organization and associated data with proper cleanup.",
+    "action": "Deletes organization",
+    "expected_output": "Confirmation of organization deletion with status, timestamp, and cleanup details",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "list_projects",
+    "description": "Retrieve all projects in the Notion workspace with filtering and pagination support. Returns comprehensive projects data including metadata and relationships.",
+    "action": "Lists all projects",
+    "expected_output": "Array of projects objects with IDs, names, metadata, timestamps, and relationship information",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve per page (default: 100, max: 1000)",
+      "start_cursor": "string - Pagination cursor for retrieving next page of results"
+    }
+  },
+  {
+    "name": "get_project",
+    "description": "Get detailed information for a specific project including all properties, relationships, and metadata from Notion.",
+    "action": "Fetches specific project details",
+    "expected_output": "Project object with full properties, timestamps, permissions, and relationship data",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "create_project",
+    "description": "Create new project with custom properties and data. Generates new project in Notion with proper validation and structure.",
+    "action": "Creates new project",
+    "expected_output": "Created project object with generated ID, properties, creation timestamps, and confirmation",
+    "parameters": {
+      "properties": "object - Properties and data for the new resource",
+      "title": "string - Title or name for the new resource"
+    }
+  },
+  {
+    "name": "update_project",
+    "description": "Modify existing project properties and data in Notion. Updates project while preserving relationships and history.",
+    "action": "Updates project properties",
+    "expected_output": "Updated project object with modified properties, new timestamps, and change confirmation",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)",
+      "properties": "object - Properties to update on the resource"
+    }
+  },
+  {
+    "name": "delete_project",
+    "description": "Remove project from Notion system. Permanently deletes project and associated data with proper cleanup.",
+    "action": "Deletes project",
+    "expected_output": "Confirmation of project deletion with status, timestamp, and cleanup details",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "clone_project",
+    "description": "POST /api/v1/projects/{id}/clone operation with comprehensive Notion functionality and proper data handling.",
+    "action": "Executes clone project",
+    "expected_output": "API response with operation results, metadata, and status information",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "list_teams",
+    "description": "Retrieve all teams in the Notion workspace with filtering and pagination support. Returns comprehensive teams data including metadata and relationships.",
+    "action": "Lists all teams",
+    "expected_output": "Array of teams objects with IDs, names, metadata, timestamps, and relationship information",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve per page (default: 100, max: 1000)",
+      "start_cursor": "string - Pagination cursor for retrieving next page of results"
+    }
+  },
+  {
+    "name": "get_team",
+    "description": "Get detailed information for a specific team including all properties, relationships, and metadata from Notion.",
+    "action": "Fetches specific team details",
+    "expected_output": "Team object with full properties, timestamps, permissions, and relationship data",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "create_team",
+    "description": "Create new team with custom properties and data. Generates new team in Notion with proper validation and structure.",
+    "action": "Creates new team",
+    "expected_output": "Created team object with generated ID, properties, creation timestamps, and confirmation",
+    "parameters": {
+      "properties": "object - Properties and data for the new resource",
+      "title": "string - Title or name for the new resource"
+    }
+  },
+  {
+    "name": "update_team",
+    "description": "Modify existing team properties and data in Notion. Updates team while preserving relationships and history.",
+    "action": "Updates team properties",
+    "expected_output": "Updated team object with modified properties, new timestamps, and change confirmation",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)",
+      "properties": "object - Properties to update on the resource"
+    }
+  },
+  {
+    "name": "delete_team",
+    "description": "Remove team from Notion system. Permanently deletes team and associated data with proper cleanup.",
+    "action": "Deletes team",
+    "expected_output": "Confirmation of team deletion with status, timestamp, and cleanup details",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "merge_teams",
+    "description": "POST /api/v1/teams/{id}/merge operation with comprehensive Notion functionality and proper data handling.",
+    "action": "Executes merge teams",
+    "expected_output": "API response with operation results, metadata, and status information",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "list_pages",
+    "description": "Retrieve all pages in the Notion workspace with filtering and pagination support. Returns comprehensive pages data including metadata and relationships.",
+    "action": "Lists all pages",
+    "expected_output": "Array of pages objects with IDs, names, metadata, timestamps, and relationship information",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve per page (default: 100, max: 1000)",
+      "start_cursor": "string - Pagination cursor for retrieving next page of results"
+    }
+  },
+  {
+    "name": "get_page",
+    "description": "Get detailed information for a specific page including all properties, relationships, and metadata from Notion.",
+    "action": "Fetches specific page details",
+    "expected_output": "Page object with full properties, timestamps, permissions, and relationship data",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "create_page",
+    "description": "Create new page with custom properties and data. Generates new page in Notion with proper validation and structure.",
+    "action": "Creates new page",
+    "expected_output": "Created page object with generated ID, properties, creation timestamps, and confirmation",
+    "parameters": {
+      "parent": "object - Parent page or database relationship",
+      "properties": "object - Page properties like title, tags, and custom fields"
+    }
+  },
+  {
+    "name": "update_page",
+    "description": "Modify existing page properties and data in Notion. Updates page while preserving relationships and history.",
+    "action": "Updates page properties",
+    "expected_output": "Updated page object with modified properties, new timestamps, and change confirmation",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)",
+      "properties": "object - Properties to update on the resource"
+    }
+  },
+  {
+    "name": "delete_page",
+    "description": "Remove page from Notion system. Permanently deletes page and associated data with proper cleanup.",
+    "action": "Deletes page",
+    "expected_output": "Confirmation of page deletion with status, timestamp, and cleanup details",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "clone_page",
+    "description": "POST /api/v1/pages/{id}/duplicate operation with comprehensive Notion functionality and proper data handling.",
+    "action": "Executes clone page",
+    "expected_output": "API response with operation results, metadata, and status information",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "list_databases",
+    "description": "Retrieve all databases in the Notion workspace with filtering and pagination support. Returns comprehensive databases data including metadata and relationships.",
+    "action": "Lists all databases",
+    "expected_output": "Array of databases objects with IDs, names, metadata, timestamps, and relationship information",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve per page (default: 100, max: 1000)",
+      "start_cursor": "string - Pagination cursor for retrieving next page of results"
+    }
+  },
+  {
+    "name": "get_database",
+    "description": "Get detailed information for a specific database including all properties, relationships, and metadata from Notion.",
+    "action": "Fetches specific database details",
+    "expected_output": "Database object with full properties, timestamps, permissions, and relationship data",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "create_database",
+    "description": "Create new database with custom properties and data. Generates new database in Notion with proper validation and structure.",
+    "action": "Creates new database",
+    "expected_output": "Created database object with generated ID, properties, creation timestamps, and confirmation",
+    "parameters": {
+      "properties": "object - Properties and data for the new resource",
+      "title": "string - Title or name for the new resource"
+    }
+  },
+  {
+    "name": "update_database",
+    "description": "Modify existing database properties and data in Notion. Updates database while preserving relationships and history.",
+    "action": "Updates database properties",
+    "expected_output": "Updated database object with modified properties, new timestamps, and change confirmation",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)",
+      "properties": "object - Properties to update on the resource"
+    }
+  },
+  {
+    "name": "delete_database",
+    "description": "Remove database from Notion system. Permanently deletes database and associated data with proper cleanup.",
+    "action": "Deletes database",
+    "expected_output": "Confirmation of database deletion with status, timestamp, and cleanup details",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "list_page_blocks",
+    "description": "Retrieve all page_blocks in the Notion workspace with filtering and pagination support. Returns comprehensive page_blocks data including metadata and relationships.",
+    "action": "Lists all page_blocks",
+    "expected_output": "Array of page_blocks objects with IDs, names, metadata, timestamps, and relationship information",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)",
+      "page_size": "number - Number of items to retrieve per page (default: 100, max: 1000)",
+      "start_cursor": "string - Pagination cursor for retrieving next page of results"
+    }
+  },
+  {
+    "name": "get_block",
+    "description": "Get detailed information for a specific block including all properties, relationships, and metadata from Notion.",
+    "action": "Fetches specific block details",
+    "expected_output": "Block object with full properties, timestamps, permissions, and relationship data",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  },
+  {
+    "name": "create_block",
+    "description": "Create new block with custom properties and data. Generates new block in Notion with proper validation and structure.",
+    "action": "Creates new block",
+    "expected_output": "Created block object with generated ID, properties, creation timestamps, and confirmation",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)",
+      "properties": "object - Properties and data for the new resource",
+      "title": "string - Title or name for the new resource"
+    }
+  },
+  {
+    "name": "update_block",
+    "description": "Modify existing block properties and data in Notion. Updates block while preserving relationships and history.",
+    "action": "Updates block properties",
+    "expected_output": "Updated block object with modified properties, new timestamps, and change confirmation",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)",
+      "properties": "object - Properties to update on the resource"
+    }
+  },
+  {
+    "name": "delete_block",
+    "description": "Remove block from Notion system. Permanently deletes block and associated data with proper cleanup.",
+    "action": "Deletes block",
+    "expected_output": "Confirmation of block deletion with status, timestamp, and cleanup details",
+    "parameters": {
+      "id": "string - Unique id identifier (e.g., 24f9d11c-2d40-81ed-bdc7-c9e4e02cdaba)"
+    }
+  }
+]

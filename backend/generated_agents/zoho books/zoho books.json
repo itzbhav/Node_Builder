@@ -1,0 +1,12 @@
+[
+  {
+    "name": "list_endpoint",
+    "description": "GET /api/endpoint. This operation uses GET method on endpoint /api/endpoint. Optional parameters: page_size, start_cursor. Category: General. Use pagination parameters for large result sets",
+    "action": "Lists all endpoint",
+    "expected_output": "Array of endpoint objects with IDs, names, and metadata",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  }
+]

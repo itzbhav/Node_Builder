@@ -1,0 +1,98 @@
+"""
+Test Github Agent - Enhanced tests with Agent Builder testing
+"""
+
+import unittest
+from unittest.mock import Mock, patch
+from github_agent import GithubAgent
+from github_agent_builder_interface import GithubAgentBuilderInterface
+
+class TestGithubAgent(unittest.TestCase):
+    """Enhanced test cases for Github Agent"""
+    
+    def setUp(self):
+        """Set up test environment"""
+        self.agent = GithubAgent("test_api_key")
+        self.interface = GithubAgentBuilderInterface(self.agent.config)
+    
+    def test_agent_initialization(self):
+        """Test agent initialization"""
+        self.assertIsNotNone(self.agent)
+        self.assertIsNotNone(self.agent.api_client)
+        self.assertIsNotNone(self.agent.tools)
+        self.assertIsNotNone(self.agent.intent_mapping)
+    
+    def test_get_capabilities(self):
+        """Test getting capabilities"""
+        capabilities = self.agent.get_capabilities()
+        self.assertIn("platform", capabilities)
+        self.assertIn("capabilities", capabilities)
+        self.assertIn("agent_builder_compatible", capabilities)
+        self.assertTrue(capabilities["agent_builder_compatible"])
+    
+    def test_get_agent_builder_actions(self):
+        """Test getting Agent Builder actions"""
+        actions = self.agent.get_agent_builder_actions()
+        self.assertIsInstance(actions, list)
+        self.assertGreater(len(actions), 0)
+        
+        for action in actions:
+            self.assertIn("action", action)
+            self.assertIn("name", action)
+            self.assertIn("description", action)
+            self.assertIn("category", action)
+    
+    def test_intent_mapping(self):
+        """Test intent mapping"""
+        mappings = self.agent.intent_mapping.get_all_mappings()
+        self.assertIsInstance(mappings, dict)
+        self.assertGreater(len(mappings), 0)
+    
+    # Standard capability tests
+
+    def test_1(self):
+        """Test Get repository information"""
+        # Add your test implementation here
+        pass
+
+
+    def test_2(self):
+        """Test Get user information"""
+        # Add your test implementation here
+        pass
+
+    
+    # Agent Builder tests
+
+    def test_agent_builder_1(self):
+        """Test Agent Builder interface for Get repository information"""
+        action_data = {
+            "parameters": {
+                "test_param": "test_value"
+            }
+        }
+        result = self.agent.execute_agent_builder_action("1", action_data)
+        self.assertIsInstance(result, dict)
+        self.assertIn("success", result)
+
+
+    def test_agent_builder_2(self):
+        """Test Agent Builder interface for Get user information"""
+        action_data = {
+            "parameters": {
+                "test_param": "test_value"
+            }
+        }
+        result = self.agent.execute_agent_builder_action("2", action_data)
+        self.assertIsInstance(result, dict)
+        self.assertIn("success", result)
+
+    
+    def test_agent_builder_interface(self):
+        """Test Agent Builder interface"""
+        self.assertIsNotNone(self.interface)
+        self.assertIsNotNone(self.interface.settings)
+        self.assertTrue(self.interface.settings["enabled"])
+
+if __name__ == "__main__":
+    unittest.main()

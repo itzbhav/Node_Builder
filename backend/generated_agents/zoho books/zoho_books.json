@@ -1,0 +1,79 @@
+[
+  {
+    "name": "list_users",
+    "description": "Retrieve all users from the users with filtering and pagination support",
+    "action": "Lists all users",
+    "expected_output": "Array of users objects with IDs, names, and metadata",
+    "parameters": {}
+  },
+  {
+    "name": "get_users",
+    "description": "Get detailed information for a specific users including all properties and related data",
+    "action": "Fetches specific users details",
+    "expected_output": "Users object with full properties and timestamps",
+    "parameters": {}
+  },
+  {
+    "name": "get_activate",
+    "description": "Get detailed information for a specific activate including all properties and related data",
+    "action": "Fetches specific activate details",
+    "expected_output": "Activate object with full properties and timestamps",
+    "parameters": {}
+  },
+  {
+    "name": "get_deactivate",
+    "description": "Get detailed information for a specific deactivate including all properties and related data",
+    "action": "Fetches specific deactivate details",
+    "expected_output": "Deactivate object with full properties and timestamps",
+    "parameters": {}
+  },
+  {
+    "name": "list_organizations",
+    "description": "Retrieve all organizations from the organizations with filtering and pagination support",
+    "action": "Lists all organizations",
+    "expected_output": "Array of organizations objects with IDs, names, and metadata",
+    "parameters": {}
+  },
+  {
+    "name": "get_organizations",
+    "description": "Get detailed information for a specific organizations including all properties and related data",
+    "action": "Fetches specific organizations details",
+    "expected_output": "Organizations object with full properties and timestamps",
+    "parameters": {}
+  },
+  {
+    "name": "list_projects",
+    "description": "Retrieve all projects from the projects with filtering and pagination support",
+    "action": "Lists all projects",
+    "expected_output": "Array of projects objects with IDs, names, and metadata",
+    "parameters": {}
+  },
+  {
+    "name": "get_projects",
+    "description": "Get detailed information for a specific projects including all properties and related data",
+    "action": "Fetches specific projects details",
+    "expected_output": "Projects object with full properties and timestamps",
+    "parameters": {}
+  },
+  {
+    "name": "get_clone",
+    "description": "Get detailed information for a specific clone including all properties and related data",
+    "action": "Fetches specific clone details",
+    "expected_output": "Clone object with full properties and timestamps",
+    "parameters": {}
+  },
+  {
+    "name": "list_teams",
+    "description": "Retrieve all teams from the teams with filtering and pagination support",
+    "action": "Lists all teams",
+    "expected_output": "Array of teams objects with IDs, names, and metadata",
+    "parameters": {}
+  },
+  {
+    "name": "get_teams",
+    "description": "Get detailed information for a specific teams including all properties and related data",
+    "action": "Fetches specific teams details",
+    "expected_output": "Teams object with full properties and timestamps",
+    "parameters": {}
+  }
+]

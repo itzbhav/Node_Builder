@@ -1,0 +1,160 @@
+"""
+Github Tools - Enhanced tools with Agent Builder compatibility
+"""
+
+from typing import Dict, Any, List
+
+
+class 1Tool:
+    """Enhanced tool for Get repository information"""
+    
+    def __init__(self, api_client):
+        self.api_client = api_client
+        self.name = "1"
+        self.description = "Get repository information"
+        self.category = "development"
+        self.parameters = []
+    
+    def execute(self, **kwargs):
+        """Execute the GET /repos/{owner}/{repo} action"""
+        return self.api_client.1(**kwargs)
+    
+    def get_agent_builder_schema(self) -> Dict[str, Any]:
+        """Get Agent Builder schema for this tool"""
+        return {
+            "name": self.name,
+            "description": self.description,
+            "category": self.category,
+            "parameters": self.parameters,
+            "method": "GET",
+            "endpoint": "/repos/{owner}/{repo}"
+        }
+
+
+class 2Tool:
+    """Enhanced tool for Get user information"""
+    
+    def __init__(self, api_client):
+        self.api_client = api_client
+        self.name = "2"
+        self.description = "Get user information"
+        self.category = "user_management"
+        self.parameters = []
+    
+    def execute(self, **kwargs):
+        """Execute the GET /user action"""
+        return self.api_client.2(**kwargs)
+    
+    def get_agent_builder_schema(self) -> Dict[str, Any]:
+        """Get Agent Builder schema for this tool"""
+        return {
+            "name": self.name,
+            "description": self.description,
+            "category": self.category,
+            "parameters": self.parameters,
+            "method": "GET",
+            "endpoint": "/user"
+        }
+
+
+
+class AgentBuilder1Tool:
+    """Agent Builder tool for Get repository information"""
+    
+    def __init__(self, api_client):
+        self.api_client = api_client
+        self.name = "agent_builder_1"
+        self.description = "Get repository information (Agent Builder compatible)"
+    
+    def execute(self, action_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Execute Agent Builder action"""
+        try:
+            # Extract parameters
+            params = {}
+            if 'parameters' in action_data:
+                params.update(action_data['parameters'])
+            
+            # Execute capability
+            result = self.api_client.1(**params)
+            
+            return {
+                "success": True,
+                "result": result,
+                "message": "Successfully executed Get repository information"
+            }
+        except Exception as e:
+            return {
+                "success": False,
+                "error": str(e),
+                "message": "Failed to execute Get repository information"
+            }
+
+
+class AgentBuilder2Tool:
+    """Agent Builder tool for Get user information"""
+    
+    def __init__(self, api_client):
+        self.api_client = api_client
+        self.name = "agent_builder_2"
+        self.description = "Get user information (Agent Builder compatible)"
+    
+    def execute(self, action_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Execute Agent Builder action"""
+        try:
+            # Extract parameters
+            params = {}
+            if 'parameters' in action_data:
+                params.update(action_data['parameters'])
+            
+            # Execute capability
+            result = self.api_client.2(**params)
+            
+            return {
+                "success": True,
+                "result": result,
+                "message": "Successfully executed Get user information"
+            }
+        except Exception as e:
+            return {
+                "success": False,
+                "error": str(e),
+                "message": "Failed to execute Get user information"
+            }
+
+
+class GithubTools:
+    """Enhanced tools for GitHub platform with Agent Builder compatibility"""
+    
+    def __init__(self, api_client):
+        self.api_client = api_client
+        
+        # Initialize standard tool instances
+                self.1 = 1Tool(api_client)
+        self.2 = 2Tool(api_client)
+        
+        # Initialize Agent Builder tool instances
+                self.agent_builder_1 = AgentBuilder1Tool(api_client)
+        self.agent_builder_2 = AgentBuilder2Tool(api_client)
+    
+    def get_all_tools(self) -> List[Dict[str, Any]]:
+        """Get all available tools"""
+        tools = []
+        for cap in capabilities:
+            tool_name = cap['id'].replace('capability_', '')
+            tool = getattr(self, tool_name)
+            tools.append(tool.get_agent_builder_schema())
+        return tools
+    
+    def get_agent_builder_tools(self) -> List[Dict[str, Any]]:
+        """Get Agent Builder compatible tools"""
+        tools = []
+        for cap in capabilities:
+            tools.append({
+                "name": f"agent_builder_{cap['id'].replace('capability_', '')}",
+                "description": cap['description'],
+                "category": cap['category'],
+                "parameters": cap.get('parameters', []),
+                "method": cap['method'],
+                "endpoint": cap['endpoint']
+            })
+        return tools

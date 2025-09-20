@@ -1,0 +1,6 @@
+{
+  "api_key": "your_zoho books_api_key_here",
+  "environment": "production",
+  "timeout": 30,
+  "retry_attempts": 3
+}

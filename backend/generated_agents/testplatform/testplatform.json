@@ -1,0 +1,25 @@
+[
+  {
+    "name": "create_order",
+    "description": "Create a new order",
+    "action": "Execute create_order",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "get_order",
+    "description": "Get order details",
+    "action": "Execute get_order",
+    "expected_output": "API response with operation results",
+    "parameters": {
+      "order_id": "string"
+    }
+  },
+  {
+    "name": "list_orders",
+    "description": "List all orders",
+    "action": "Execute list_orders",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  }
+]

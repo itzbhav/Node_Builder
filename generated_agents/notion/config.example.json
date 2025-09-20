@@ -1,0 +1,15 @@
+{
+  "api_token": "your_notion_api_token_here",
+  "operation": "default_operation",
+  "timeout_seconds": 30,
+  "retry_attempts": 3,
+  "environment": "production",
+  "debug": false,
+  "rate_limit": {
+    "requests_per_minute": 100,
+    "burst_limit": 10
+  },
+  "platform_specific": {
+    "notion_setting": "example_value"
+  }
+}

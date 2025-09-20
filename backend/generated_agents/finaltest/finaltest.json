@@ -1,0 +1,69 @@
+[
+  {
+    "name": "list_orders",
+    "operation": "list_orders",
+    "description": "list_orders operation. This operation uses GET method on endpoint /v1/orders. Optional parameters: page_size, start_cursor. Category: General. Use pagination parameters for large result sets",
+    "method": "GET",
+    "endpoint": "/v1/orders",
+    "category": "General",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    },
+    "detailed_info": {
+      "purpose": "To retrieve multiple orders records for analysis or display",
+      "use_cases": [
+        "Building orders dashboards",
+        "Generating orders reports",
+        "Populating dropdown selections"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "create_orders",
+    "operation": "create_orders",
+    "description": "create_orders operation. This operation uses POST method on endpoint /v1/orders. Optional parameters: properties. Category: General. Ensure all required fields are provided in the request body",
+    "method": "POST",
+    "endpoint": "/v1/orders",
+    "category": "General",
+    "parameters": {
+      "properties": "object - Properties to set"
+    },
+    "detailed_info": {
+      "purpose": "To add new orders entries to your workspace or organization",
+      "use_cases": [
+        "Adding new orders from user input",
+        "Bulk importing orders data",
+        "Duplicating existing orders with modifications"
+      ],
+      "response_format": "Created resource object with generated ID",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "get_orders",
+    "operation": "get_orders",
+    "description": "get_orders operation. This operation uses GET method on endpoint /v1/orders/{id}. Required parameters: id. Category: General",
+    "method": "GET",
+    "endpoint": "/v1/orders/{id}",
+    "category": "General",
+    "parameters": {
+      "id": "string - Id ID (required)"
+    },
+    "detailed_info": {
+      "purpose": "To fetch detailed information about a specific orders",
+      "use_cases": [
+        "Displaying orders details to users",
+        "Validating orders existence",
+        "Fetching orders for editing"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "api_token": "your_slack_api_token",
+  "operation": "admin_apps_approve",
+  "retry_attempts": 3,
+  "timeout_seconds": 30
+}

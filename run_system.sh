@@ -1,0 +1,94 @@
+#!/bin/bash
+
+echo "🚀 Starting Integration Builder System"
+echo "======================================"
+
+# Load environment variables from .env file
+source .env
+
+# Function to kill process on port
+kill_port() {
+    port=$1
+    pid=$(lsof -t -i:$port)
+    if [ ! -z "$pid" ]; then
+        echo "⚠️  Killing process on port $port (PID: $pid)"
+        kill -9 $pid 2>/dev/null
+        sleep 1
+    fi
+}
+
+# Clean up any existing processes
+echo "🧹 Cleaning up existing processes..."
+kill_port 8000
+kill_port 3000
+
+# Start backend
+echo ""
+echo "📦 Starting Backend Server..."
+cd backend
+python3 main.py > ../backend.log 2>&1 &
+BACKEND_PID=$!
+echo "✅ Backend started (PID: $BACKEND_PID)"
+echo "   URL: http://localhost:8000"
+echo "   Logs: backend.log"
+
+# Wait for backend to be ready
+echo "⏳ Waiting for backend to be ready..."
+sleep 3
+
+# Check if backend is running
+if curl -s http://localhost:8000/api/health > /dev/null; then
+    echo "✅ Backend is healthy!"
+else
+    echo "❌ Backend failed to start. Check backend.log for errors"
+    exit 1
+fi
+
+# Start frontend
+echo ""
+echo "🎨 Starting Frontend..."
+cd ../frontend
+npm start > ../frontend.log 2>&1 &
+FRONTEND_PID=$!
+echo "✅ Frontend starting (PID: $FRONTEND_PID)"
+echo "   URL: http://localhost:3000"
+echo "   Logs: frontend.log"
+
+echo ""
+echo "======================================"
+echo "✅ System is starting up!"
+echo ""
+echo "📋 Access Points:"
+echo "   Frontend: http://localhost:3000"
+echo "   Backend API: http://localhost:8000"
+echo "   API Docs: http://localhost:8000/docs"
+echo ""
+echo "📝 Logs:"
+echo "   Backend: tail -f backend.log"
+echo "   Frontend: tail -f frontend.log"
+echo ""
+echo "🛑 To stop the system:"
+echo "   Press Ctrl+C or run: kill $BACKEND_PID $FRONTEND_PID"
+echo ""
+echo "Opening browser in 5 seconds..."
+sleep 5
+
+# Try to open browser
+if command -v xdg-open > /dev/null; then
+    xdg-open http://localhost:3000
+elif command -v open > /dev/null; then
+    open http://localhost:3000
+else
+    echo "🌐 Please open your browser to: http://localhost:3000"
+fi
+
+# Keep script running and show logs
+echo ""
+echo "📊 System is running. Press Ctrl+C to stop."
+echo "======================================"
+
+# Trap Ctrl+C to cleanup
+trap "echo ''; echo '🛑 Stopping system...'; kill $BACKEND_PID $FRONTEND_PID 2>/dev/null; exit" INT
+
+# Show combined logs
+tail -f backend.log frontend.log

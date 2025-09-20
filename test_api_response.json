@@ -1,0 +1,228 @@
+{
+  "success": true,
+  "platform": "notion",
+  "capabilities": [
+    {
+      "name": "operation_1",
+      "endpoint": "/api/endpoint_1",
+      "method": "POST"
+    },
+    {
+      "name": "operation_2",
+      "endpoint": "/api/endpoint_2",
+      "method": "POST"
+    },
+    {
+      "name": "operation_3",
+      "endpoint": "/api/endpoint_3",
+      "method": "POST"
+    },
+    {
+      "name": "operation_4",
+      "endpoint": "/api/endpoint_4",
+      "method": "POST"
+    },
+    {
+      "name": "operation_5",
+      "endpoint": "/api/endpoint_5",
+      "method": "POST"
+    },
+    {
+      "name": "operation_6",
+      "endpoint": "/api/endpoint_6",
+      "method": "POST"
+    },
+    {
+      "name": "operation_7",
+      "endpoint": "/api/endpoint_7",
+      "method": "POST"
+    },
+    {
+      "name": "operation_8",
+      "endpoint": "/api/endpoint_8",
+      "method": "POST"
+    },
+    {
+      "name": "operation_9",
+      "endpoint": "/api/endpoint_9",
+      "method": "POST"
+    },
+    {
+      "name": "operation_10",
+      "endpoint": "/api/endpoint_10",
+      "method": "POST"
+    },
+    {
+      "name": "operation_11",
+      "endpoint": "/api/endpoint_11",
+      "method": "POST"
+    },
+    {
+      "name": "operation_12",
+      "endpoint": "/api/endpoint_12",
+      "method": "POST"
+    },
+    {
+      "name": "operation_13",
+      "endpoint": "/api/endpoint_13",
+      "method": "POST"
+    },
+    {
+      "name": "operation_14",
+      "endpoint": "/api/endpoint_14",
+      "method": "POST"
+    },
+    {
+      "name": "operation_15",
+      "endpoint": "/api/endpoint_15",
+      "method": "POST"
+    },
+    {
+      "name": "operation_16",
+      "endpoint": "/api/endpoint_16",
+      "method": "POST"
+    },
+    {
+      "name": "operation_17",
+      "endpoint": "/api/endpoint_17",
+      "method": "POST"
+    },
+    {
+      "name": "operation_18",
+      "endpoint": "/api/endpoint_18",
+      "method": "POST"
+    },
+    {
+      "name": "operation_19",
+      "endpoint": "/api/endpoint_19",
+      "method": "POST"
+    },
+    {
+      "name": "operation_20",
+      "endpoint": "/api/endpoint_20",
+      "method": "POST"
+    }
+  ],
+  "total_capabilities": 20,
+  "adk_package": {
+    "success": true,
+    "platform": "notion",
+    "class_name": "NotionIntegrationNode",
+    "total_capabilities": 20,
+    "capabilities": [
+      {
+        "name": "operation_1",
+        "endpoint": "/api/endpoint_1",
+        "method": "POST"
+      },
+      {
+        "name": "operation_2",
+        "endpoint": "/api/endpoint_2",
+        "method": "POST"
+      },
+      {
+        "name": "operation_3",
+        "endpoint": "/api/endpoint_3",
+        "method": "POST"
+      },
+      {
+        "name": "operation_4",
+        "endpoint": "/api/endpoint_4",
+        "method": "POST"
+      },
+      {
+        "name": "operation_5",
+        "endpoint": "/api/endpoint_5",
+        "method": "POST"
+      },
+      {
+        "name": "operation_6",
+        "endpoint": "/api/endpoint_6",
+        "method": "POST"
+      },
+      {
+        "name": "operation_7",
+        "endpoint": "/api/endpoint_7",
+        "method": "POST"
+      },
+      {
+        "name": "operation_8",
+        "endpoint": "/api/endpoint_8",
+        "method": "POST"
+      },
+      {
+        "name": "operation_9",
+        "endpoint": "/api/endpoint_9",
+        "method": "POST"
+      },
+      {
+        "name": "operation_10",
+        "endpoint": "/api/endpoint_10",
+        "method": "POST"
+      },
+      {
+        "name": "operation_11",
+        "endpoint": "/api/endpoint_11",
+        "method": "POST"
+      },
+      {
+        "name": "operation_12",
+        "endpoint": "/api/endpoint_12",
+        "method": "POST"
+      },
+      {
+        "name": "operation_13",
+        "endpoint": "/api/endpoint_13",
+        "method": "POST"
+      },
+      {
+        "name": "operation_14",
+        "endpoint": "/api/endpoint_14",
+        "method": "POST"
+      },
+      {
+        "name": "operation_15",
+        "endpoint": "/api/endpoint_15",
+        "method": "POST"
+      },
+      {
+        "name": "operation_16",
+        "endpoint": "/api/endpoint_16",
+        "method": "POST"
+      },
+      {
+        "name": "operation_17",
+        "endpoint": "/api/endpoint_17",
+        "method": "POST"
+      },
+      {
+        "name": "operation_18",
+        "endpoint": "/api/endpoint_18",
+        "method": "POST"
+      },
+      {
+        "name": "operation_19",
+        "endpoint": "/api/endpoint_19",
+        "method": "POST"
+      },
+      {
+        "name": "operation_20",
+        "endpoint": "/api/endpoint_20",
+        "method": "POST"
+      }
+    ],
+    "files": {
+      "notion_integration.py": "\"\"\"\nnotion Integration Node\n=======================\nnotion integration for AgentBuilder\n\"\"\"\n\nfrom typing import Dict, Any, List, Optional\nimport json\nimport asyncio\nimport aiohttp\nfrom datetime import datetime\nfrom ..base import BaseNode, NodeDefinition, NodeCategory, NodePort, NodeConfig\n\nclass notionIntegrationNode(BaseNode):\n    \"\"\"notion integration node\"\"\"\n\n    def get_definition(self) -> NodeDefinition:\n      return NodeDefinition(\n          id=\"notion_integration\",\n          name=\"notion Integration\", \n          category=NodeCategory.INTEGRATION,\n          description=\"Interact with notion APIs\",\n          icon=\"notion\",\n          inputs=[\n              NodePort(\n                  id=\"trigger\",\n                  name=\"Trigger\",\n                  type=\"any\",\n                  required=True,\n                  description=\"Trigger the notion operation\"\n              ),\n              NodePort(\n                  id=\"query_data\",\n                  name=\"Query Data\", \n                  type=\"object\",\n                  required=False,\n                  description=\"Additional query parameters\"\n              )\n          ],\n          outputs=[\n              NodePort(\n                  id=\"result\",\n                  name=\"Result\",\n                  type=\"object\", \n                  description=\"notion API response\"\n              ),\n              NodePort(\n                  id=\"error\",\n                  name=\"Error\",\n                  type=\"object\",\n                  description=\"Error information if operation fails\"\n              )\n          ],\n          config=NodeConfig(\n              schema={\n                  \"type\": \"object\",\n                  \"properties\": {\n                      \"api_token\": {\n                          \"type\": \"string\",\n                          \"title\": \"notion API Token\",\n                          \"description\": \"Your notion API token\",\n                          \"format\": \"password\"\n                      },\n                      \"operation\": {\n                          \"type\": \"string\",\n                          \"enum\": [\n                                                                     \"list_databases\",\n                                                                     \"create_database\",\n                                                                     \"retrieve_database\",\n                                                                     \"query_database\",\n                                                                     \"update_database\",\n                                                                     \"create_page\",\n                                                                     \"retrieve_page\",\n                                                                     \"update_page\",\n                                                                     \"retrieve_page_property\",\n                                                                     \"create_block\",\n                                                                     \"retrieve_block\",\n                                                                     \"update_block\",\n                                                                     \"delete_block\",\n                                                                     \"list_block_children\",\n                                                                     \"append_block_children\",\n                                                                     \"list_users\",\n                                                                     \"retrieve_user\",\n                                                                     \"search\",\n                                                                     \"create_comment\",\n                                                                     \"list_comments\"\n                                 ],\n                          \"default\": \"list_databases\",\n                          \"title\": \"Operation\",\n                          \"description\": \"The notion API operation to perform\"\n                      },\n                      \"database_id\": {\n                          \"type\": \"string\",\n                          \"title\": \"Database ID\",\n                          \"description\": \"ID of the Notion database to interact with\"\n                      },\n                      \"page_id\": {\n                          \"type\": \"string\", \n                          \"title\": \"Page ID\",\n                          \"description\": \"ID of the Notion page to interact with\"\n                      },\n                      \"block_id\": {\n                          \"type\": \"string\",\n                          \"title\": \"Block ID\", \n                          \"description\": \"ID of the Notion block to interact with\"\n                      },\n                      \"retry_attempts\": {\n                          \"type\": \"integer\",\n                          \"title\": \"Retry Attempts\",\n                          \"description\": \"Number of retry attempts for failed requests\",\n                          \"minimum\": 0,\n                          \"maximum\": 5,\n                          \"default\": 3\n                      },\n                      \"timeout_seconds\": {\n                          \"type\": \"integer\",\n                          \"title\": \"Request Timeout\",\n                          \"description\": \"Request timeout in seconds\",\n                          \"minimum\": 1,\n                          \"maximum\": 300,\n                          \"default\": 30\n                      }\n                  },\n                  \"required\": [\"api_token\", \"operation\"],\n                  \"additionalProperties\": False\n              },\n              examples=[\n                  {\n                      \"name\": \"Example list_databases\",\n                      \"description\": \"Example notion operation\",\n                      \"config\": {\n                          \"operation\": \"list_databases\"\n                      }\n                  }\n              ],\n              defaults={\n                  \"operation\": \"list_databases\",\n                  \"retry_attempts\": 3,\n                  \"timeout_seconds\": 30\n              }\n          )\n      )\n\n    async def execute(self, context: Dict[str, Any]) -> Any:\n        \"\"\"Execute notion API operation\"\"\"\n        import asyncio\n        import aiohttp\n        from datetime import datetime\n\n        try:\n            # Get inputs\n            inputs = context.get('inputs', {})\n            query_data = inputs.get('query_data', {})\n\n            # Get configuration\n            api_token = self.config.get('api_token', '')\n            operation = self.config.get('operation', 'list_databases')\n            retry_attempts = self.config.get('retry_attempts', 3)\n            timeout_seconds = self.config.get('timeout_seconds', 30)\n\n            if not api_token:\n                return {\n                    'success': False,\n                    'error': 'notion API token is required',\n                    'operation': operation\n                }\n\n            # Setup headers\n            headers = {\n                'Authorization': f'Bearer {api_token}',\n                'Content-Type': 'application/json', 'Notion-Version': '2022-06-28'\n            }\n\n            # Execute operation with retries\n            for attempt in range(retry_attempts + 1):\n                try:\n                    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=timeout_seconds)) as session:\n                        result = await self._execute_operation(session, headers, operation, query_data)\n\n                        if result.get('success', False):\n                            return {\n                                'result': result,\n                                'status': 'success',\n                                'execution_time': datetime.now().isoformat()\n                            }\n                        else:\n                            return {\n                                'error': result,\n                                'status': 'error', \n                                'execution_time': datetime.now().isoformat()\n                            }\n\n                except asyncio.TimeoutError:\n                    if attempt < retry_attempts:\n                        await asyncio.sleep(2 ** attempt)\n                        continue\n                    return {\n                        'success': False,\n                        'error': f'Request timeout after {timeout_seconds} seconds',\n                        'operation': operation\n                    }\n                except Exception as e:\n                    if attempt < retry_attempts:\n                        await asyncio.sleep(2 ** attempt)\n                        continue\n                    return {\n                        'success': False,\n                        'error': f'Operation failed: {str(e)}',\n                        'operation': operation\n                    }\n\n        except Exception as e:\n            return {\n                'success': False,\n                'error': f'notion integration failed: {str(e)}',\n                'operation': operation if 'operation' in locals() else 'unknown'\n            }\n\n    async def _execute_operation(self, session, headers: dict, operation: str, query_data: dict) -> dict:\n        \"\"\"Execute specific notion operation\"\"\"\n        base_url = 'https://api.notion.com'\n\n        if operation == 'list_databases':\n            return await self._list_databases(session, headers, base_url, query_data)\n        elif operation == 'create_database':\n            return await self._create_database(session, headers, base_url, query_data)\n        elif operation == 'retrieve_database':\n            return await self._retrieve_database(session, headers, base_url, query_data)\n        elif operation == 'query_database':\n            return await self._query_database(session, headers, base_url, query_data)\n        elif operation == 'update_database':\n            return await self._update_database(session, headers, base_url, query_data)\n        elif operation == 'create_page':\n            return await self._create_page(session, headers, base_url, query_data)\n        elif operation == 'retrieve_page':\n            return await self._retrieve_page(session, headers, base_url, query_data)\n        elif operation == 'update_page':\n            return await self._update_page(session, headers, base_url, query_data)\n        elif operation == 'retrieve_page_property':\n            return await self._retrieve_page_property(session, headers, base_url, query_data)\n        elif operation == 'create_block':\n            return await self._create_block(session, headers, base_url, query_data)\n        elif operation == 'retrieve_block':\n            return await self._retrieve_block(session, headers, base_url, query_data)\n        elif operation == 'update_block':\n            return await self._update_block(session, headers, base_url, query_data)\n        elif operation == 'delete_block':\n            return await self._delete_block(session, headers, base_url, query_data)\n        elif operation == 'list_block_children':\n            return await self._list_block_children(session, headers, base_url, query_data)\n        elif operation == 'append_block_children':\n            return await self._append_block_children(session, headers, base_url, query_data)\n        elif operation == 'list_users':\n            return await self._list_users(session, headers, base_url, query_data)\n        elif operation == 'retrieve_user':\n            return await self._retrieve_user(session, headers, base_url, query_data)\n        elif operation == 'search':\n            return await self._search(session, headers, base_url, query_data)\n        elif operation == 'create_comment':\n            return await self._create_comment(session, headers, base_url, query_data)\n        elif operation == 'list_comments':\n            return await self._list_comments(session, headers, base_url, query_data)\n        else:\n            return {\n                'success': False,\n                'error': f'Unsupported operation: {operation}',\n                'operation': operation\n            }\n\n    def generate_code(self, language: str = \"python\") -> str:\n        \"\"\"Generate code for this node\"\"\"\n        operation = self.config.get('operation', 'list_databases')\n        return f'''\n# notion Integration - {operation}\nimport aiohttp\n\napi_token = \"{self.config.get('api_token', 'YOUR_API_TOKEN')}\"\nheaders = {{\n    'Authorization': f'Bearer {{api_token}}',\n    'Content-Type': 'application/json', 'Notion-Version': '2022-06-28'\n}}\n\n# Execute {operation} operation\nasync with aiohttp.ClientSession() as session:\n    # Implementation for {operation}\n    pass\n'''\n\n    async def _list_databases(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        async with session.get(f\"{base_url}/v1/databases\", headers=headers) as response:\n            return await response.json()\n\n    async def _create_database(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        async with session.post(f\"{base_url}/v1/databases\", headers=headers, json=query_data) as response:\n            return await response.json()\n\n    async def _retrieve_database(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        database_id = query_data.get('database_id')\n        async with session.get(f\"{base_url}/v1/databases/{database_id}\", headers=headers) as response:\n            return await response.json()\n\n    async def _query_database(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        database_id = query_data.get('database_id')\n        async with session.post(f\"{base_url}/v1/databases/{database_id}/query\", headers=headers, json=query_data) as response:\n            return await response.json()\n\n    async def _update_database(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        database_id = query_data.get('database_id')\n        async with session.patch(f\"{base_url}/v1/databases/{database_id}\", headers=headers, json=query_data) as response:\n            return await response.json()\n\n    async def _create_page(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        async with session.post(f\"{base_url}/v1/pages\", headers=headers, json=query_data) as response:\n            return await response.json()\n\n    async def _retrieve_page(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        page_id = query_data.get('page_id')\n        async with session.get(f\"{base_url}/v1/pages/{page_id}\", headers=headers) as response:\n            return await response.json()\n\n    async def _update_page(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        page_id = query_data.get('page_id')\n        async with session.patch(f\"{base_url}/v1/pages/{page_id}\", headers=headers, json=query_data) as response:\n            return await response.json()\n\n    async def _retrieve_page_property(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        page_id = query_data.get('page_id')\n        property_id = query_data.get('property_id')\n        async with session.get(f\"{base_url}/v1/pages/{page_id}/properties/{property_id}\", headers=headers) as response:\n            return await response.json()\n\n    async def _create_block(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        async with session.post(f\"{base_url}/v1/blocks\", headers=headers, json=query_data) as response:\n            return await response.json()\n\n    async def _retrieve_block(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        block_id = query_data.get('block_id')\n        async with session.get(f\"{base_url}/v1/blocks/{block_id}\", headers=headers) as response:\n            return await response.json()\n\n    async def _update_block(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        block_id = query_data.get('block_id')\n        async with session.patch(f\"{base_url}/v1/blocks/{block_id}\", headers=headers, json=query_data) as response:\n            return await response.json()\n\n    async def _delete_block(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        block_id = query_data.get('block_id')\n        async with session.delete(f\"{base_url}/v1/blocks/{block_id}\", headers=headers) as response:\n            return await response.json()\n\n    async def _list_block_children(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        block_id = query_data.get('block_id')\n        async with session.get(f\"{base_url}/v1/blocks/{block_id}/children\", headers=headers) as response:\n            return await response.json()\n\n    async def _append_block_children(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        block_id = query_data.get('block_id')\n        async with session.patch(f\"{base_url}/v1/blocks/{block_id}/children\", headers=headers, json=query_data) as response:\n            return await response.json()\n\n    async def _list_users(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        async with session.get(f\"{base_url}/v1/users\", headers=headers) as response:\n            return await response.json()\n\n    async def _retrieve_user(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        user_id = query_data.get('user_id')\n        async with session.get(f\"{base_url}/v1/users/{user_id}\", headers=headers) as response:\n            return await response.json()\n\n    async def _search(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        async with session.post(f\"{base_url}/v1/search\", headers=headers, json=query_data) as response:\n            return await response.json()\n\n    async def _create_comment(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        async with session.post(f\"{base_url}/v1/comments\", headers=headers, json=query_data) as response:\n            return await response.json()\n\n    async def _list_comments(self, session, headers: dict, base_url: str, query_data: dict) -> dict:\n        async with session.get(f\"{base_url}/v1/comments\", headers=headers) as response:\n            return await response.json()",
+      "requirements.txt": "aiohttp>=3.8.0\nrequests>=2.28.0\npython-dotenv>=0.19.0\npydantic>=1.9.0",
+      "README.md": "# notion Integration\n\nThis integration provides access to the notion API with real endpoints.\n\n## Setup\n\n1. Install dependencies:\n   ```bash\n   pip install -r requirements.txt\n   ```\n\n2. Configure your API credentials in config.json\n3. Run the integration:\n   ```python\n   from notion_integration import NotionIntegrationNode\n   \n   node = NotionIntegrationNode('node_id', {'api_token': 'your_token'})\n   result = await node.execute(context)\n   ```\n\n## Available Operations\n\n- **operation_1**: API operation\n- **operation_2**: API operation\n- **operation_3**: API operation\n- **operation_4**: API operation\n- **operation_5**: API operation\n- **operation_6**: API operation\n- **operation_7**: API operation\n- **operation_8**: API operation\n- **operation_9**: API operation\n- **operation_10**: API operation\n\n## Authentication\n\nThis integration uses API token authentication. Set your API key in the configuration.\n",
+      "test_integration.py": "import pytest\nimport asyncio\nfrom notion_integration import NotionIntegrationNode\n\n@pytest.fixture\ndef integration_node():\n    return NotionIntegrationNode('test_node', {'api_token': 'test_token'})\n\n@pytest.mark.asyncio\nasync def test_integration_initialization(integration_node):\n    assert integration_node is not None\n    definition = integration_node.get_definition()\n    assert definition.id == \"notion_integration\"\n\n@pytest.mark.asyncio\nasync def test_get_definition(integration_node):\n    definition = integration_node.get_definition()\n    assert definition.id == \"notion_integration\"\n    assert definition.name == \"notion Integration\"\n    assert len(definition.inputs) > 0\n    assert len(definition.outputs) > 0\n\nif __name__ == \"__main__\":\n    node = NotionIntegrationNode('test', {'api_token': 'test'})\n    print(f\"Node initialized successfully\")\n    definition = node.get_definition()\n    print(f\"Node ID: {definition.id}\")\n    print(f\"Operations: {definition.config.schema['properties']['operation']['enum']}\")\n",
+      "config.example.json": "{\n  \"api_token\": \"your_notion_api_token_here\",\n  \"environment\": \"production\",\n  \"timeout\": 30,\n  \"retry_attempts\": 3\n}"
+    },
+    "output_path": "/home/bhava/QUANTA OPS/RA BUILD/backend/generated_agents/notion",
+    "generated_at": "2025-08-13T05:31:42.368128",
+    "generation_method": "exact_user_template",
+    "message": "\ud83c\udf89 Generated notion integration using EXACT user template"
+  },
+  "agent_builder_enabled": true,
+  "generated_at": "2025-08-13T05:31:42.368128"
+}

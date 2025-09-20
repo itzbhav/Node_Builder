@@ -1,0 +1,332 @@
+{
+  "platform": "Zoho Desk",
+  "base_url": "https://desk.zoho.in/api/v1",
+  "total_endpoints": 44,
+  "endpoints": [
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/tickets",
+      "operation": "list_tickets",
+      "description": "List all tickets",
+      "category": "Tickets"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/tickets/{id}",
+      "operation": "get_ticket",
+      "description": "Get a single ticket",
+      "category": "Tickets"
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/tickets",
+      "operation": "create_ticket",
+      "description": "Create a new ticket",
+      "category": "Tickets"
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/v1/tickets/{id}",
+      "operation": "update_ticket",
+      "description": "Update a ticket",
+      "category": "Tickets"
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/v1/tickets/{id}",
+      "operation": "delete_ticket",
+      "description": "Delete a ticket",
+      "category": "Tickets"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/tickets/{id}/comments",
+      "operation": "list_ticket_comments",
+      "description": "List comments for a ticket",
+      "category": "Tickets"
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/tickets/{id}/comments",
+      "operation": "create_ticket_comment",
+      "description": "Create a new comment for a ticket",
+      "category": "Tickets"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/tickets/{id}/attachments",
+      "operation": "list_ticket_attachments",
+      "description": "List attachments for a ticket",
+      "category": "Tickets"
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/tickets/{id}/attachments",
+      "operation": "create_ticket_attachment",
+      "description": "Upload a new attachment for a ticket",
+      "category": "Tickets"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/contacts",
+      "operation": "list_contacts",
+      "description": "List all contacts",
+      "category": "Contacts"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/contacts/{id}",
+      "operation": "get_contact",
+      "description": "Get a single contact",
+      "category": "Contacts"
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/contacts",
+      "operation": "create_contact",
+      "description": "Create a new contact",
+      "category": "Contacts"
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/v1/contacts/{id}",
+      "operation": "update_contact",
+      "description": "Update a contact",
+      "category": "Contacts"
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/v1/contacts/{id}",
+      "operation": "delete_contact",
+      "description": "Delete a contact",
+      "category": "Contacts"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/agents",
+      "operation": "list_agents",
+      "description": "List all agents",
+      "category": "Agents"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/agents/{id}",
+      "operation": "get_agent",
+      "description": "Get a single agent",
+      "category": "Agents"
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/agents",
+      "operation": "create_agent",
+      "description": "Create a new agent",
+      "category": "Agents"
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/v1/agents/{id}",
+      "operation": "update_agent",
+      "description": "Update an agent",
+      "category": "Agents"
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/v1/agents/{id}",
+      "operation": "delete_agent",
+      "description": "Delete an agent",
+      "category": "Agents"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/departments",
+      "operation": "list_departments",
+      "description": "List all departments",
+      "category": "Departments"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/departments/{id}",
+      "operation": "get_department",
+      "description": "Get a single department",
+      "category": "Departments"
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "operation": "create_department",
+      "description": "Create a new department",
+      "category": "Departments"
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/v1/departments/{id}",
+      "operation": "update_department",
+      "description": "Update a department",
+      "category": "Departments"
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/v1/departments/{id}",
+      "operation": "delete_department",
+      "description": "Delete a department",
+      "category": "Departments"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/teams",
+      "operation": "list_teams",
+      "description": "List all teams",
+      "category": "Teams"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/teams/{id}",
+      "operation": "get_team",
+      "description": "Get a single team",
+      "category": "Teams"
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/teams",
+      "operation": "create_team",
+      "description": "Create a new team",
+      "category": "Teams"
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/v1/teams/{id}",
+      "operation": "update_team",
+      "description": "Update a team",
+      "category": "Teams"
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/v1/teams/{id}",
+      "operation": "delete_team",
+      "description": "Delete a team",
+      "category": "Teams"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/accounts",
+      "operation": "list_accounts",
+      "description": "List all accounts",
+      "category": "Accounts"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/accounts/{id}",
+      "operation": "get_account",
+      "description": "Get a single account",
+      "category": "Accounts"
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/accounts",
+      "operation": "create_account",
+      "description": "Create a new account",
+      "category": "Accounts"
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/v1/accounts/{id}",
+      "operation": "update_account",
+      "description": "Update an account",
+      "category": "Accounts"
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/v1/accounts/{id}",
+      "operation": "delete_account",
+      "description": "Delete an account",
+      "category": "Accounts"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/tasks",
+      "operation": "list_tasks",
+      "description": "List all tasks",
+      "category": "Tasks"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/tasks/{id}",
+      "operation": "get_task",
+      "description": "Get a single task",
+      "category": "Tasks"
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/tasks",
+      "operation": "create_task",
+      "description": "Create a new task",
+      "category": "Tasks"
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/v1/tasks/{id}",
+      "operation": "update_task",
+      "description": "Update a task",
+      "category": "Tasks"
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/v1/tasks/{id}",
+      "operation": "delete_task",
+      "description": "Delete a task",
+      "category": "Tasks"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/articles",
+      "operation": "list_articles",
+      "description": "List all articles",
+      "category": "Articles"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/articles/{id}",
+      "operation": "get_article",
+      "description": "Get a single article",
+      "category": "Articles"
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/articles",
+      "operation": "create_article",
+      "description": "Create a new article",
+      "category": "Articles"
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/v1/articles/{id}",
+      "operation": "update_article",
+      "description": "Update an article",
+      "category": "Articles"
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/v1/articles/{id}",
+      "operation": "delete_article",
+      "description": "Delete an article",
+      "category": "Articles"
+    }
+  ],
+  "method_distribution": {
+    "GET": 18,
+    "POST": 10,
+    "PUT": 8,
+    "DELETE": 8
+  },
+  "categories": [
+    "Tickets",
+    "Contacts",
+    "Agents",
+    "Departments",
+    "Teams",
+    "Accounts",
+    "Tasks",
+    "Articles"
+  ],
+  "generated_at": "2025-08-21T10:28:03.567618"
+}

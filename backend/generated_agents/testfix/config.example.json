@@ -1,0 +1,6 @@
+{
+  "api_token": "your_testfix_api_token_here",
+  "environment": "production",
+  "timeout": 30,
+  "retry_attempts": 3
+}

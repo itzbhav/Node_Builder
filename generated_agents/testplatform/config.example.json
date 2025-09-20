@@ -1,0 +1,6 @@
+{
+  "api_token": "your_testplatform_api_token",
+  "operation": "test_operation",
+  "retry_attempts": 3,
+  "timeout_seconds": 30
+}

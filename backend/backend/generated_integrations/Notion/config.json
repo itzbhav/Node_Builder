@@ -1,0 +1,9 @@
+{
+  "platform": "notion",
+  "display_name": "Notion",
+  "platform_type": "database",
+  "base_url": "https://api.notion.com",
+  "auth_type": "unknown",
+  "discovery_quality": "low",
+  "generated_at": "2025-08-13T06:28:07.006366"
+}

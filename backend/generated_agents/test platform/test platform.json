@@ -1,0 +1,17 @@
+[
+  {
+    "name": "list_items",
+    "description": "List all items",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    }
+  },
+  {
+    "name": "create_item",
+    "description": "Create new item",
+    "parameters": {
+      "properties": "object - Properties to set"
+    }
+  }
+]

@@ -1,0 +1,247 @@
+"""
+Intent Mapping for {{ config.platform.title() }}
+{{ "=" * (config.platform|length + 20) }}
+
+Natural language intent resolution and mapping to tools.
+"""
+
+import re
+import json
+from typing import Dict, Any, List, Optional
+
+class IntentMapper:
+    """Maps natural language prompts to specific tools and parameters"""
+    
+    def __init__(self):
+        self.intent_mappings = self._load_intent_mappings()
+    
+    def _load_intent_mappings(self) -> Dict[str, Any]:
+        """Load predefined intent mappings"""
+        return {
+            "tools": {
+                {% for tool in config.tools %}
+                "{{ tool.name }}": {
+                    "aliases": {{ _generate_aliases(tool)|tojson }},
+                    "patterns": {{ _generate_patterns(tool)|tojson }},
+                    "keywords": {{ _extract_keywords(tool)|tojson }},
+                    "sample_prompts": {{ tool.sample_prompts|tojson }}
+                },
+                {% endfor %}
+            },
+            "parameters": {
+                {% for tool in config.tools %}
+                "{{ tool.name }}": {
+                    {% for param in tool.parameters %}
+                    "{{ param.name }}": {
+                        "aliases": {{ _get_param_aliases(param.name)|tojson }},
+                        "type": "{{ param.type.value }}",
+                        "required": {{ param.required|lower }}
+                    }{% if not loop.last %},{% endif %}
+                    {% endfor %}
+                }{% if not loop.last %},{% endif %}
+                {% endfor %}
+            }
+        }
+    
+    async def resolve_intent(self, prompt: str) -> Dict[str, Any]:
+        """
+        Resolve a natural language prompt to a tool and parameters
+        
+        Args:
+            prompt: User's natural language input
+            
+        Returns:
+            Dictionary with resolved tool, parameters, and confidence
+        """
+        prompt_lower = prompt.lower()
+        best_match = {
+            "tool": None,
+            "parameters": {},
+            "confidence": 0.0,
+            "explanation": "No matching tool found"
+        }
+        
+        # Try each tool
+        for tool_name, tool_data in self.intent_mappings["tools"].items():
+            confidence = self._calculate_confidence(prompt_lower, tool_data)
+            
+            if confidence > best_match["confidence"]:
+                parameters = self._extract_parameters(prompt, tool_name)
+                best_match = {
+                    "tool": tool_name,
+                    "parameters": parameters,
+                    "confidence": confidence,
+                    "explanation": f"Matched tool '{tool_name}' with {confidence:.2f} confidence"
+                }
+        
+        return best_match
+    
+    def _calculate_confidence(self, prompt: str, tool_data: Dict[str, Any]) -> float:
+        """Calculate confidence score for a tool match"""
+        confidence = 0.0
+        
+        # Check exact sample prompt matches
+        for sample in tool_data.get("sample_prompts", []):
+            if sample.lower() in prompt:
+                confidence = max(confidence, 0.9)
+        
+        # Check pattern matches
+        for pattern in tool_data.get("patterns", []):
+            if re.search(pattern, prompt, re.IGNORECASE):
+                confidence = max(confidence, 0.8)
+        
+        # Check alias matches
+        for alias in tool_data.get("aliases", []):
+            if alias.lower() in prompt:
+                confidence = max(confidence, 0.7)
+        
+        # Check keyword matches
+        keywords = tool_data.get("keywords", [])
+        matched_keywords = sum(1 for keyword in keywords if keyword in prompt)
+        if keywords:
+            keyword_score = min(0.6, (matched_keywords / len(keywords)) * 0.6)
+            confidence = max(confidence, keyword_score)
+        
+        return confidence
+    
+    def _extract_parameters(self, prompt: str, tool_name: str) -> Dict[str, Any]:
+        """Extract parameter values from the prompt"""
+        parameters = {}
+        
+        if tool_name not in self.intent_mappings["parameters"]:
+            return parameters
+        
+        param_configs = self.intent_mappings["parameters"][tool_name]
+        
+        for param_name, param_config in param_configs.items():
+            value = self._extract_parameter_value(prompt, param_name, param_config)
+            if value is not None:
+                parameters[param_name] = value
+        
+        return parameters
+    
+    def _extract_parameter_value(self, prompt: str, param_name: str, param_config: Dict[str, Any]) -> Any:
+        """Extract a specific parameter value from the prompt"""
+        aliases = param_config.get("aliases", [param_name])
+        param_type = param_config.get("type", "string")
+        
+        # Common extraction patterns
+        patterns = {
+            "title": [
+                r'(?:titled?|named?|called)\s+["\']([^"\']+)["\']',
+                r'(?:titled?|named?|called)\s+(\w+(?:\s+\w+)*)',
+                r'"([^"]+)"',
+                r"'([^']+)'"
+            ],
+            "content": [
+                r'(?:content|body|text|message):\s*["\']([^"\']+)["\']',
+                r'(?:with content|saying|message)\s+["\']([^"\']+)["\']'
+            ],
+            "id": [
+                r'(?:id|identifier):\s*([a-zA-Z0-9\-_]+)',
+                r'(?:to|in|from)\s+([a-zA-Z0-9\-_]+)'
+            ],
+            "email": [
+                r'([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})'
+            ],
+            "channel": [
+                r'(?:channel|room)\s+[#@]?(\w+)',
+                r'#(\w+)'
+            ]
+        }
+        
+        # Try parameter-specific patterns first
+        if param_name in patterns:
+            for pattern in patterns[param_name]:
+                match = re.search(pattern, prompt, re.IGNORECASE)
+                if match:
+                    return self._convert_type(match.group(1), param_type)
+        
+        # Try alias-based extraction
+        for alias in aliases:
+            # Simple pattern: "alias: value" or "alias value"
+            pattern = rf'{re.escape(alias)}\s*:?\s*["\']?([^"\'\\n]+?)["\']?(?:\s|$)'
+            match = re.search(pattern, prompt, re.IGNORECASE)
+            if match:
+                return self._convert_type(match.group(1).strip(), param_type)
+        
+        return None
+    
+    def _convert_type(self, value: str, param_type: str) -> Any:
+        """Convert extracted string value to the appropriate type"""
+        if param_type == "string":
+            return value
+        elif param_type == "integer":
+            try:
+                return int(value)
+            except ValueError:
+                return value
+        elif param_type == "boolean":
+            return value.lower() in ['true', '1', 'yes', 'on', 'enable']
+        elif param_type == "array":
+            # Split on commas
+            return [item.strip() for item in value.split(',')]
+        else:
+            return value
+
+{% macro _generate_aliases(tool) -%}
+[
+    "{{ tool.name }}",
+    "{{ tool.name.replace('_', ' ') }}",
+    {% set parts = tool.name.split('_') %}
+    {% if parts|length >= 2 %}
+    {% set action = parts[0] %}
+    {% set obj = parts[1:] | join('_') %}
+    {% for synonym in ['create', 'add', 'new', 'make'] if action in ['create', 'add'] %}
+    "{{ synonym }}_{{ obj }}",
+    "{{ synonym }} {{ obj.replace('_', ' ') }}",
+    {% endfor %}
+    {% for synonym in ['get', 'retrieve', 'fetch', 'find', 'show'] if action in ['get', 'retrieve', 'list'] %}
+    "{{ synonym }}_{{ obj }}",
+    "{{ synonym }} {{ obj.replace('_', ' ') }}",
+    {% endfor %}
+    {% endif %}
+]
+{%- endmacro %}
+
+{% macro _generate_patterns(tool) -%}
+[
+    {% set parts = tool.name.split('_') %}
+    {% if parts|length >= 2 %}
+    {% set action = parts[0] %}
+    {% set obj = parts[1:] | join('|') %}
+    "\\b({{ action }}|create|add|make)\\b.*\\b({{ obj.replace('_', '|') }})\\b",
+    "\\b({{ obj.replace('_', '|') }})\\b.*\\b({{ action }}|create|add|make)\\b"
+    {% endif %}
+]
+{%- endmacro %}
+
+{% macro _extract_keywords(tool) -%}
+[
+    {% for word in tool.name.split('_') %}
+    "{{ word }}",
+    {% endfor %}
+    {% for word in tool.description.split() %}
+    {% if word|length > 3 and word.lower() not in ['the', 'and', 'with', 'for'] %}
+    "{{ word.lower() }}",
+    {% endif %}
+    {% endfor %}
+]
+{%- endmacro %}
+
+{% macro _get_param_aliases(param_name) -%}
+{%- set aliases = {
+    'id': ['id', 'identifier', 'key'],
+    'title': ['title', 'name', 'heading', 'subject'],
+    'content': ['content', 'body', 'text', 'message'],
+    'description': ['description', 'desc', 'summary'],
+    'parent_id': ['parent', 'parent_id', 'database', 'db'],
+    'channel': ['channel', 'room', 'group'],
+    'user': ['user', 'person', 'member'],
+    'email': ['email', 'mail', 'address'],
+    'to': ['to', 'recipient'],
+    'from': ['from', 'sender'],
+    'subject': ['subject', 'title', 'topic']
+} -%}
+{{ aliases.get(param_name, [param_name])|tojson }}
+{%- endmacro %} 

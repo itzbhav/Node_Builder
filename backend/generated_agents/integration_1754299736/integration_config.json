@@ -1,0 +1,35 @@
+{
+  "platform": "Slack",
+  "capabilities": [
+    {
+      "id": "send_message_post_methods_chat_postMessage",
+      "name": "Send Message",
+      "description": "Send messages to various parts of the integration platform.",
+      "icon": "\ud83d\udcac",
+      "category": "messaging",
+      "method": "POST",
+      "endpoint": "/methods/chat.postMessage",
+      "platform": "Slack",
+      "capability_type": "send_message",
+      "valid": true,
+      "parameters": [],
+      "source": "pattern_matching"
+    },
+    {
+      "id": "get_messages_get_methods_conversations_history",
+      "name": "Get Messages",
+      "description": "Retrieve messages and conversation history from the platform.",
+      "icon": "\ud83d\udce5",
+      "category": "messaging",
+      "method": "GET",
+      "endpoint": "/methods/conversations.history",
+      "platform": "Slack",
+      "capability_type": "get_messages",
+      "valid": true,
+      "parameters": [],
+      "source": "pattern_matching"
+    }
+  ],
+  "integration_id": "integration_1754299736",
+  "created_at": "2025-08-04T14:58:56.731708"
+}

@@ -1,0 +1,268 @@
+[
+  {
+    "name": "List Users",
+    "description": "GET /api/v1/users",
+    "action": "Execute List Users",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Get User",
+    "description": "GET /api/v1/users/{id}",
+    "action": "Execute Get User",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Create User",
+    "description": "POST /api/v1/users",
+    "action": "Execute Create User",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Update User",
+    "description": "PATCH /api/v1/users/{id}",
+    "action": "Execute Update User",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Delete User",
+    "description": "DELETE /api/v1/users/{id}",
+    "action": "Execute Delete User",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Activate User",
+    "description": "POST /api/v1/users/{id}/activate",
+    "action": "Execute Activate User",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Deactivate User",
+    "description": "POST /api/v1/users/{id}/deactivate",
+    "action": "Execute Deactivate User",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "List Organizations",
+    "description": "GET /api/v1/organizations",
+    "action": "Execute List Organizations",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Get Organization",
+    "description": "GET /api/v1/organizations/{id}",
+    "action": "Execute Get Organization",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Create Organization",
+    "description": "POST /api/v1/organizations",
+    "action": "Execute Create Organization",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Update Organization",
+    "description": "PATCH /api/v1/organizations/{id}",
+    "action": "Execute Update Organization",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Delete Organization",
+    "description": "DELETE /api/v1/organizations/{id}",
+    "action": "Execute Delete Organization",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "List Projects",
+    "description": "GET /api/v1/projects",
+    "action": "Execute List Projects",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Get Project",
+    "description": "GET /api/v1/projects/{id}",
+    "action": "Execute Get Project",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Create Project",
+    "description": "POST /api/v1/projects",
+    "action": "Execute Create Project",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Update Project",
+    "description": "PATCH /api/v1/projects/{id}",
+    "action": "Execute Update Project",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Delete Project",
+    "description": "DELETE /api/v1/projects/{id}",
+    "action": "Execute Delete Project",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "List Teams",
+    "description": "GET /api/v1/teams",
+    "action": "Execute List Teams",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Get Team",
+    "description": "GET /api/v1/teams/{id}",
+    "action": "Execute Get Team",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Create Team",
+    "description": "POST /api/v1/teams",
+    "action": "Execute Create Team",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Update Team",
+    "description": "PATCH /api/v1/teams/{id}",
+    "action": "Execute Update Team",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Delete Team",
+    "description": "DELETE /api/v1/teams/{id}",
+    "action": "Execute Delete Team",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "List Contacts",
+    "description": "GET /api/v1/contacts",
+    "action": "Execute List Contacts",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Get Contact",
+    "description": "GET /api/v1/contacts/{id}",
+    "action": "Execute Get Contact",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Create Contact",
+    "description": "POST /api/v1/contacts",
+    "action": "Execute Create Contact",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Update Contact",
+    "description": "PUT /api/v1/contacts/{id}",
+    "action": "Execute Update Contact",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Delete Contact",
+    "description": "DELETE /api/v1/contacts/{id}",
+    "action": "Execute Delete Contact",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Activate Contact",
+    "description": "POST /api/v1/contacts/{id}/activate",
+    "action": "Execute Activate Contact",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Deactivate Contact",
+    "description": "POST /api/v1/contacts/{id}/deactivate",
+    "action": "Execute Deactivate Contact",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Get Contact Invoices",
+    "description": "GET /api/v1/contacts/{id}/invoices",
+    "action": "Execute Get Contact Invoices",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Get Contact Estimates",
+    "description": "GET /api/v1/contacts/{id}/estimates",
+    "action": "Execute Get Contact Estimates",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "List Invoices",
+    "description": "GET /api/v1/invoices",
+    "action": "Execute List Invoices",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Get Invoice",
+    "description": "GET /api/v1/invoices/{id}",
+    "action": "Execute Get Invoice",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Create Invoice",
+    "description": "POST /api/v1/invoices",
+    "action": "Execute Create Invoice",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Update Invoice",
+    "description": "PUT /api/v1/invoices/{id}",
+    "action": "Execute Update Invoice",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Delete Invoice",
+    "description": "DELETE /api/v1/invoices/{id}",
+    "action": "Execute Delete Invoice",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Send Invoice",
+    "description": "POST /api/v1/invoices/{id}/send",
+    "action": "Execute Send Invoice",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  },
+  {
+    "name": "Clone Invoice",
+    "description": "POST /api/v1/invoices/{id}/clone",
+    "action": "Execute Clone Invoice",
+    "expected_output": "API response with operation results",
+    "parameters": {}
+  }
+]

@@ -1,0 +1,51 @@
+"""
+Github Intent Mapping - Agent Builder intent mapping
+"""
+
+from typing import Dict, Any, List
+
+class GithubIntentMapping:
+    """Intent mapping for GitHub platform"""
+    
+    def __init__(self):
+        self.intent_mappings = {
+        "_repos_owner_repo": {
+            "intent": "get repository information",
+            "action": "_repos_owner_repo",
+            "parameters": [],
+            "category": "development",
+            "description": "Get repository information"
+        },
+
+        "_user": {
+            "intent": "get user information",
+            "action": "_user",
+            "parameters": [],
+            "category": "user_management",
+            "description": "Get user information"
+        },
+        }
+    
+    def get_intent_for_action(self, action: str) -> str:
+        """Get intent for action"""
+        mapping = self.intent_mappings.get(action)
+        return mapping.get("intent", action) if mapping else action
+    
+    def get_action_for_intent(self, intent: str) -> str:
+        """Get action for intent"""
+        for action, mapping in self.intent_mappings.items():
+            if mapping.get("intent") == intent:
+                return action
+        return intent
+    
+    def get_all_mappings(self) -> Dict[str, Any]:
+        """Get all intent mappings"""
+        return self.intent_mappings
+    
+    def get_actions_by_category(self, category: str) -> List[str]:
+        """Get actions by category"""
+        actions = []
+        for action, mapping in self.intent_mappings.items():
+            if mapping.get("category") == category:
+                actions.append(action)
+        return actions

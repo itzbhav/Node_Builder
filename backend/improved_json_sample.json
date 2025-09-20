@@ -1,0 +1,70 @@
+[
+  {
+    "name": "create_user",
+    "operation": "create_user",
+    "description": "Creates a new user account. This operation uses POST method on endpoint /api/users. Optional parameters: properties. Category: User Management. Ensure all required fields are provided in the request body",
+    "method": "POST",
+    "endpoint": "/api/users",
+    "category": "User Management",
+    "parameters": {
+      "properties": "object - Properties to set"
+    },
+    "detailed_info": {
+      "purpose": "To add new user entries to your workspace or organization",
+      "use_cases": [
+        "Adding new user from user input",
+        "Bulk importing user data",
+        "Duplicating existing user with modifications"
+      ],
+      "response_format": "Created resource object with generated ID",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "list_projects",
+    "operation": "list_projects",
+    "description": "Lists all projects. This operation uses GET method on endpoint /api/projects. Optional parameters: page_size, start_cursor. Category: Project Management. Use pagination parameters for large result sets",
+    "method": "GET",
+    "endpoint": "/api/projects",
+    "category": "Project Management",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    },
+    "detailed_info": {
+      "purpose": "To retrieve multiple projects records for analysis or display",
+      "use_cases": [
+        "Building projects dashboards",
+        "Generating projects reports",
+        "Populating dropdown selections"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "update_task",
+    "operation": "update_task",
+    "description": "Updates task details. This operation uses PATCH method on endpoint /api/tasks/{task_id}. Required parameters: task_id. Optional parameters: properties. Category: Task Management. Ensure all required fields are provided in the request body",
+    "method": "PATCH",
+    "endpoint": "/api/tasks/{task_id}",
+    "category": "Task Management",
+    "parameters": {
+      "task_id": "string - Task Id ID (required)",
+      "properties": "object - Properties to update"
+    },
+    "detailed_info": {
+      "purpose": "To modify existing task data with new values",
+      "use_cases": [
+        "Saving user edits to task",
+        "Bulk updating task properties",
+        "Syncing task changes"
+      ],
+      "response_format": "Updated resource object with all current values",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  }
+]

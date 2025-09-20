@@ -1,0 +1,170 @@
+"""
+FastAPI Application for {{ config.platform.title() }} Agent
+{{ "=" * (config.platform|length + 20) }}
+
+FastAPI server for the generated agent.
+"""
+
+from fastapi import FastAPI, HTTPException, BackgroundTasks
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from typing import Dict, Any, List, Optional
+import uvicorn
+import asyncio
+import json
+import os
+from datetime import datetime
+
+# Import the generated agent
+from agent import {{ config.platform|snake_case }}_agent
+from intent_mapping import IntentMapper
+
+# Initialize FastAPI app
+app = FastAPI(
+    title="{{ config.platform }} Agent API",
+    description="Generated agent for {{ config.platform }} integration",
+    version="{{ config.version }}"
+)
+
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Initialize agent and intent mapper
+agent = {{ config.platform|snake_case }}_agent()
+intent_mapper = IntentMapper()
+
+# Request/Response models
+class ProcessRequest(BaseModel):
+    prompt: str
+    context: Optional[Dict[str, Any]] = None
+
+class ProcessResponse(BaseModel):
+    success: bool
+    result: Dict[str, Any]
+    tool_used: Optional[str] = None
+    confidence: Optional[float] = None
+    error: Optional[str] = None
+
+class HealthResponse(BaseModel):
+    status: str
+    timestamp: str
+    version: str
+    platform: str
+
+class DiscoveryResponse(BaseModel):
+    capabilities: List[Dict[str, Any]]
+    platform: str
+    version: str
+
+@app.get("/", tags=["Root"])
+async def root():
+    """Root endpoint"""
+    return {
+        "message": "{{ config.platform }} Agent API",
+        "version": "{{ config.version }}",
+        "status": "running"
+    }
+
+@app.get("/health", response_model=HealthResponse, tags=["Health"])
+async def health_check():
+    """Health check endpoint"""
+    try:
+        health = await agent.health_check()
+        return HealthResponse(
+            status="healthy",
+            timestamp=datetime.now().isoformat(),
+            version="{{ config.version }}",
+            platform="{{ config.platform }}"
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Health check failed: {str(e)}")
+
+@app.get("/discover", response_model=DiscoveryResponse, tags=["Discovery"])
+async def discover_capabilities():
+    """Discover agent capabilities"""
+    try:
+        capabilities = await agent.discover_capabilities()
+        return DiscoveryResponse(
+            capabilities=capabilities.get("tools", []),
+            platform="{{ config.platform }}",
+            version="{{ config.version }}"
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Discovery failed: {str(e)}")
+
+@app.post("/process", response_model=ProcessResponse, tags=["Processing"])
+async def process_request(request: ProcessRequest):
+    """Process natural language requests"""
+    try:
+        # Resolve intent
+        intent_result = await intent_mapper.resolve_intent(request.prompt)
+        
+        if intent_result["confidence"] < 0.5:
+            return ProcessResponse(
+                success=False,
+                result={},
+                error="No matching tool found for the request",
+                confidence=intent_result["confidence"]
+            )
+        
+        # Execute the tool
+        tool_name = intent_result["tool"]
+        parameters = intent_result["parameters"]
+        
+        # Get the tool method from the agent
+        tool_method = getattr(agent, tool_name, None)
+        if not tool_method:
+            return ProcessResponse(
+                success=False,
+                result={},
+                error=f"Tool '{tool_name}' not found",
+                confidence=intent_result["confidence"]
+            )
+        
+        # Execute with parameters
+        if parameters:
+            result = await tool_method(**parameters)
+        else:
+            result = await tool_method()
+        
+        return ProcessResponse(
+            success=True,
+            result=result,
+            tool_used=tool_name,
+            confidence=intent_result["confidence"]
+        )
+        
+    except Exception as e:
+        return ProcessResponse(
+            success=False,
+            result={},
+            error=str(e)
+        )
+
+@app.post("/tools/{tool_name}", tags=["Tools"])
+async def execute_tool(tool_name: str, parameters: Dict[str, Any] = {}):
+    """Execute a specific tool directly"""
+    try:
+        tool_method = getattr(agent, tool_name, None)
+        if not tool_method:
+            raise HTTPException(status_code=404, detail=f"Tool '{tool_name}' not found")
+        
+        result = await tool_method(**parameters)
+        return {"success": True, "result": result, "tool": tool_name}
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+if __name__ == "__main__":
+    uvicorn.run(
+        "fastapi_app:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=True
+    ) 

@@ -1,0 +1,31 @@
+[
+  {
+    "name": "create_pages",
+    "description": "Create new pages or tasks in Notion workspace",
+    "parameters": {
+      "parent": "object - Parent page or database reference (required)",
+      "properties": "object - Page properties to set",
+      "children": "array - Content blocks for the page",
+      "icon": "object - Page icon",
+      "cover": "object - Page cover image"
+    }
+  },
+  {
+    "name": "get_pages",
+    "description": "Retrieve a specific Notion page by ID",
+    "parameters": {
+      "page_id": "string - ID of the page to retrieve (required)"
+    }
+  },
+  {
+    "name": "update_pages",
+    "description": "Update existing Notion pages and properties",
+    "parameters": {
+      "page_id": "string - ID of page to update (required)",
+      "properties": "object - Properties to update",
+      "archived": "boolean - Archive status",
+      "icon": "object - Page icon",
+      "cover": "object - Page cover"
+    }
+  }
+]

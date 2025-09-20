@@ -1,0 +1,920 @@
+[
+  {
+    "name": "list_users",
+    "operation": "list_users",
+    "description": "List all users. This operation uses GET method on endpoint /api/v1/users. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets. This operation uses GET method on endpoint /api/v1/users. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets",
+    "method": "GET",
+    "endpoint": "/api/v1/users",
+    "category": "Read Operations",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    },
+    "detailed_info": {
+      "purpose": "To retrieve multiple users records for analysis or display",
+      "use_cases": [
+        "Building users dashboards",
+        "Generating users reports",
+        "Populating dropdown selections"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "get_user",
+    "operation": "get_user",
+    "description": "Get a single user. This operation uses GET method on endpoint /api/v1/users/{id}. Required parameters: id. Category: Read Operations. This operation uses GET method on endpoint /api/v1/users/{id}. Required parameters: id. Category: Read Operations",
+    "method": "GET",
+    "endpoint": "/api/v1/users/{id}",
+    "category": "Read Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To fetch detailed information about a specific user",
+      "use_cases": [
+        "Displaying user details to users",
+        "Validating user existence",
+        "Fetching user for editing"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "create_user",
+    "operation": "create_user",
+    "description": "Create a new user. This operation uses POST method on endpoint /api/v1/users. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body. This operation uses POST method on endpoint /api/v1/users. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body",
+    "method": "POST",
+    "endpoint": "/api/v1/users",
+    "category": "Create Operations",
+    "parameters": {
+      "properties": "object - Properties to set"
+    },
+    "detailed_info": {
+      "purpose": "To add new user entries to your workspace or organization",
+      "use_cases": [
+        "Adding new user from user input",
+        "Bulk importing user data",
+        "Duplicating existing user with modifications"
+      ],
+      "response_format": "Created resource object with generated ID",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "update_user",
+    "operation": "update_user",
+    "description": "Update a user. This operation uses PUT method on endpoint /api/v1/users/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body. This operation uses PUT method on endpoint /api/v1/users/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body",
+    "method": "PUT",
+    "endpoint": "/api/v1/users/{id}",
+    "category": "Update Operations",
+    "parameters": {
+      "id": "string - Id (required)",
+      "properties": "object - Properties to update"
+    },
+    "detailed_info": {
+      "purpose": "To modify existing user data with new values",
+      "use_cases": [
+        "Saving user edits to user",
+        "Bulk updating user properties",
+        "Syncing user changes"
+      ],
+      "response_format": "Updated resource object with all current values",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "update_user_partial",
+    "operation": "update_user_partial",
+    "description": "Update a user partially. This operation uses PATCH method on endpoint /api/v1/users/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body. This operation uses PATCH method on endpoint /api/v1/users/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body",
+    "method": "PATCH",
+    "endpoint": "/api/v1/users/{id}",
+    "category": "Update Operations",
+    "parameters": {
+      "id": "string - Id (required)",
+      "properties": "object - Properties to update"
+    },
+    "detailed_info": {
+      "purpose": "To modify existing user_partial data with new values",
+      "use_cases": [
+        "Saving user edits to user_partial",
+        "Bulk updating user_partial properties",
+        "Syncing user_partial changes"
+      ],
+      "response_format": "Updated resource object with all current values",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "delete_user",
+    "operation": "delete_user",
+    "description": "Delete a user. This operation uses DELETE method on endpoint /api/v1/users/{id}. Required parameters: id. Category: Delete Operations. This action cannot be undone - use with caution. This operation uses DELETE method on endpoint /api/v1/users/{id}. Required parameters: id. Category: Delete Operations. This action cannot be undone - use with caution",
+    "method": "DELETE",
+    "endpoint": "/api/v1/users/{id}",
+    "category": "Delete Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To remove user that are no longer needed",
+      "use_cases": [
+        "Removing obsolete user",
+        "Cleaning up test user",
+        "User-requested user deletion"
+      ],
+      "response_format": "Success confirmation or deletion receipt",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Delete operations may have strict rate limits (typically 50 requests/hour)"
+    }
+  },
+  {
+    "name": "activate_user",
+    "operation": "activate_user",
+    "description": "Activate a user. This operation uses POST method on endpoint /api/v1/users/{id}/activate. Required parameters: id. Category: General Operations. This operation uses POST method on endpoint /api/v1/users/{id}/activate. Required parameters: id. Category: General Operations",
+    "method": "POST",
+    "endpoint": "/api/v1/users/{id}/activate",
+    "category": "General Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To perform activate operations on user",
+      "use_cases": [
+        "General activate operations on user"
+      ],
+      "response_format": "Created resource object with generated ID",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "deactivate_user",
+    "operation": "deactivate_user",
+    "description": "Deactivate a user. This operation uses POST method on endpoint /api/v1/users/{id}/deactivate. Required parameters: id. Category: General Operations. This operation uses POST method on endpoint /api/v1/users/{id}/deactivate. Required parameters: id. Category: General Operations",
+    "method": "POST",
+    "endpoint": "/api/v1/users/{id}/deactivate",
+    "category": "General Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To perform deactivate operations on user",
+      "use_cases": [
+        "General deactivate operations on user"
+      ],
+      "response_format": "Created resource object with generated ID",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "list_organizations",
+    "operation": "list_organizations",
+    "description": "List all organizations. This operation uses GET method on endpoint /api/v1/organizations. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets. This operation uses GET method on endpoint /api/v1/organizations. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets",
+    "method": "GET",
+    "endpoint": "/api/v1/organizations",
+    "category": "Read Operations",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    },
+    "detailed_info": {
+      "purpose": "To retrieve multiple organizations records for analysis or display",
+      "use_cases": [
+        "Building organizations dashboards",
+        "Generating organizations reports",
+        "Populating dropdown selections"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "get_organization",
+    "operation": "get_organization",
+    "description": "Get a single organization. This operation uses GET method on endpoint /api/v1/organizations/{id}. Required parameters: id. Category: Read Operations. This operation uses GET method on endpoint /api/v1/organizations/{id}. Required parameters: id. Category: Read Operations",
+    "method": "GET",
+    "endpoint": "/api/v1/organizations/{id}",
+    "category": "Read Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To fetch detailed information about a specific organization",
+      "use_cases": [
+        "Displaying organization details to users",
+        "Validating organization existence",
+        "Fetching organization for editing"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "create_organization",
+    "operation": "create_organization",
+    "description": "Create a new organization. This operation uses POST method on endpoint /api/v1/organizations. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body. This operation uses POST method on endpoint /api/v1/organizations. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body",
+    "method": "POST",
+    "endpoint": "/api/v1/organizations",
+    "category": "Create Operations",
+    "parameters": {
+      "properties": "object - Properties to set"
+    },
+    "detailed_info": {
+      "purpose": "To add new organization entries to your workspace or organization",
+      "use_cases": [
+        "Adding new organization from user input",
+        "Bulk importing organization data",
+        "Duplicating existing organization with modifications"
+      ],
+      "response_format": "Created resource object with generated ID",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "update_organization",
+    "operation": "update_organization",
+    "description": "Update an organization. This operation uses PUT method on endpoint /api/v1/organizations/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body. This operation uses PUT method on endpoint /api/v1/organizations/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body",
+    "method": "PUT",
+    "endpoint": "/api/v1/organizations/{id}",
+    "category": "Update Operations",
+    "parameters": {
+      "id": "string - Id (required)",
+      "properties": "object - Properties to update"
+    },
+    "detailed_info": {
+      "purpose": "To modify existing organization data with new values",
+      "use_cases": [
+        "Saving user edits to organization",
+        "Bulk updating organization properties",
+        "Syncing organization changes"
+      ],
+      "response_format": "Updated resource object with all current values",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "update_organization_partial",
+    "operation": "update_organization_partial",
+    "description": "Update an organization partially. This operation uses PATCH method on endpoint /api/v1/organizations/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body. This operation uses PATCH method on endpoint /api/v1/organizations/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body",
+    "method": "PATCH",
+    "endpoint": "/api/v1/organizations/{id}",
+    "category": "Update Operations",
+    "parameters": {
+      "id": "string - Id (required)",
+      "properties": "object - Properties to update"
+    },
+    "detailed_info": {
+      "purpose": "To modify existing organization_partial data with new values",
+      "use_cases": [
+        "Saving user edits to organization_partial",
+        "Bulk updating organization_partial properties",
+        "Syncing organization_partial changes"
+      ],
+      "response_format": "Updated resource object with all current values",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "delete_organization",
+    "operation": "delete_organization",
+    "description": "Delete an organization. This operation uses DELETE method on endpoint /api/v1/organizations/{id}. Required parameters: id. Category: Delete Operations. This action cannot be undone - use with caution. This operation uses DELETE method on endpoint /api/v1/organizations/{id}. Required parameters: id. Category: Delete Operations. This action cannot be undone - use with caution",
+    "method": "DELETE",
+    "endpoint": "/api/v1/organizations/{id}",
+    "category": "Delete Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To remove organization that are no longer needed",
+      "use_cases": [
+        "Removing obsolete organization",
+        "Cleaning up test organization",
+        "User-requested organization deletion"
+      ],
+      "response_format": "Success confirmation or deletion receipt",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Delete operations may have strict rate limits (typically 50 requests/hour)"
+    }
+  },
+  {
+    "name": "list_projects",
+    "operation": "list_projects",
+    "description": "List all projects. This operation uses GET method on endpoint /api/v1/projects. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets. This operation uses GET method on endpoint /api/v1/projects. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets",
+    "method": "GET",
+    "endpoint": "/api/v1/projects",
+    "category": "Read Operations",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    },
+    "detailed_info": {
+      "purpose": "To retrieve multiple projects records for analysis or display",
+      "use_cases": [
+        "Building projects dashboards",
+        "Generating projects reports",
+        "Populating dropdown selections"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "get_project",
+    "operation": "get_project",
+    "description": "Get a single project. This operation uses GET method on endpoint /api/v1/projects/{id}. Required parameters: id. Category: Read Operations. This operation uses GET method on endpoint /api/v1/projects/{id}. Required parameters: id. Category: Read Operations",
+    "method": "GET",
+    "endpoint": "/api/v1/projects/{id}",
+    "category": "Read Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To fetch detailed information about a specific project",
+      "use_cases": [
+        "Displaying project details to users",
+        "Validating project existence",
+        "Fetching project for editing"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "create_project",
+    "operation": "create_project",
+    "description": "Create a new project. This operation uses POST method on endpoint /api/v1/projects. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body. This operation uses POST method on endpoint /api/v1/projects. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body",
+    "method": "POST",
+    "endpoint": "/api/v1/projects",
+    "category": "Create Operations",
+    "parameters": {
+      "properties": "object - Properties to set"
+    },
+    "detailed_info": {
+      "purpose": "To add new project entries to your workspace or organization",
+      "use_cases": [
+        "Adding new project from user input",
+        "Bulk importing project data",
+        "Duplicating existing project with modifications"
+      ],
+      "response_format": "Created resource object with generated ID",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "update_project",
+    "operation": "update_project",
+    "description": "Update a project. This operation uses PUT method on endpoint /api/v1/projects/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body. This operation uses PUT method on endpoint /api/v1/projects/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body",
+    "method": "PUT",
+    "endpoint": "/api/v1/projects/{id}",
+    "category": "Update Operations",
+    "parameters": {
+      "id": "string - Id (required)",
+      "properties": "object - Properties to update"
+    },
+    "detailed_info": {
+      "purpose": "To modify existing project data with new values",
+      "use_cases": [
+        "Saving user edits to project",
+        "Bulk updating project properties",
+        "Syncing project changes"
+      ],
+      "response_format": "Updated resource object with all current values",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "update_project_partial",
+    "operation": "update_project_partial",
+    "description": "Update a project partially. This operation uses PATCH method on endpoint /api/v1/projects/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body. This operation uses PATCH method on endpoint /api/v1/projects/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body",
+    "method": "PATCH",
+    "endpoint": "/api/v1/projects/{id}",
+    "category": "Update Operations",
+    "parameters": {
+      "id": "string - Id (required)",
+      "properties": "object - Properties to update"
+    },
+    "detailed_info": {
+      "purpose": "To modify existing project_partial data with new values",
+      "use_cases": [
+        "Saving user edits to project_partial",
+        "Bulk updating project_partial properties",
+        "Syncing project_partial changes"
+      ],
+      "response_format": "Updated resource object with all current values",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "delete_project",
+    "operation": "delete_project",
+    "description": "Delete a project. This operation uses DELETE method on endpoint /api/v1/projects/{id}. Required parameters: id. Category: Delete Operations. This action cannot be undone - use with caution. This operation uses DELETE method on endpoint /api/v1/projects/{id}. Required parameters: id. Category: Delete Operations. This action cannot be undone - use with caution",
+    "method": "DELETE",
+    "endpoint": "/api/v1/projects/{id}",
+    "category": "Delete Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To remove project that are no longer needed",
+      "use_cases": [
+        "Removing obsolete project",
+        "Cleaning up test project",
+        "User-requested project deletion"
+      ],
+      "response_format": "Success confirmation or deletion receipt",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Delete operations may have strict rate limits (typically 50 requests/hour)"
+    }
+  },
+  {
+    "name": "list_teams",
+    "operation": "list_teams",
+    "description": "List all teams. This operation uses GET method on endpoint /api/v1/teams. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets. This operation uses GET method on endpoint /api/v1/teams. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets",
+    "method": "GET",
+    "endpoint": "/api/v1/teams",
+    "category": "Read Operations",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    },
+    "detailed_info": {
+      "purpose": "To retrieve multiple teams records for analysis or display",
+      "use_cases": [
+        "Building teams dashboards",
+        "Generating teams reports",
+        "Populating dropdown selections"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "get_team",
+    "operation": "get_team",
+    "description": "Get a single team. This operation uses GET method on endpoint /api/v1/teams/{id}. Required parameters: id. Category: Read Operations. This operation uses GET method on endpoint /api/v1/teams/{id}. Required parameters: id. Category: Read Operations",
+    "method": "GET",
+    "endpoint": "/api/v1/teams/{id}",
+    "category": "Read Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To fetch detailed information about a specific team",
+      "use_cases": [
+        "Displaying team details to users",
+        "Validating team existence",
+        "Fetching team for editing"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "create_team",
+    "operation": "create_team",
+    "description": "Create a new team. This operation uses POST method on endpoint /api/v1/teams. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body. This operation uses POST method on endpoint /api/v1/teams. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body",
+    "method": "POST",
+    "endpoint": "/api/v1/teams",
+    "category": "Create Operations",
+    "parameters": {
+      "properties": "object - Properties to set"
+    },
+    "detailed_info": {
+      "purpose": "To add new team entries to your workspace or organization",
+      "use_cases": [
+        "Adding new team from user input",
+        "Bulk importing team data",
+        "Duplicating existing team with modifications"
+      ],
+      "response_format": "Created resource object with generated ID",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "update_team",
+    "operation": "update_team",
+    "description": "Update a team. This operation uses PUT method on endpoint /api/v1/teams/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body. This operation uses PUT method on endpoint /api/v1/teams/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body",
+    "method": "PUT",
+    "endpoint": "/api/v1/teams/{id}",
+    "category": "Update Operations",
+    "parameters": {
+      "id": "string - Id (required)",
+      "properties": "object - Properties to update"
+    },
+    "detailed_info": {
+      "purpose": "To modify existing team data with new values",
+      "use_cases": [
+        "Saving user edits to team",
+        "Bulk updating team properties",
+        "Syncing team changes"
+      ],
+      "response_format": "Updated resource object with all current values",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "update_team_partial",
+    "operation": "update_team_partial",
+    "description": "Update a team partially. This operation uses PATCH method on endpoint /api/v1/teams/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body. This operation uses PATCH method on endpoint /api/v1/teams/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body",
+    "method": "PATCH",
+    "endpoint": "/api/v1/teams/{id}",
+    "category": "Update Operations",
+    "parameters": {
+      "id": "string - Id (required)",
+      "properties": "object - Properties to update"
+    },
+    "detailed_info": {
+      "purpose": "To modify existing team_partial data with new values",
+      "use_cases": [
+        "Saving user edits to team_partial",
+        "Bulk updating team_partial properties",
+        "Syncing team_partial changes"
+      ],
+      "response_format": "Updated resource object with all current values",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "delete_team",
+    "operation": "delete_team",
+    "description": "Delete a team. This operation uses DELETE method on endpoint /api/v1/teams/{id}. Required parameters: id. Category: Delete Operations. This action cannot be undone - use with caution. This operation uses DELETE method on endpoint /api/v1/teams/{id}. Required parameters: id. Category: Delete Operations. This action cannot be undone - use with caution",
+    "method": "DELETE",
+    "endpoint": "/api/v1/teams/{id}",
+    "category": "Delete Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To remove team that are no longer needed",
+      "use_cases": [
+        "Removing obsolete team",
+        "Cleaning up test team",
+        "User-requested team deletion"
+      ],
+      "response_format": "Success confirmation or deletion receipt",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Delete operations may have strict rate limits (typically 50 requests/hour)"
+    }
+  },
+  {
+    "name": "list_pages",
+    "operation": "list_pages",
+    "description": "List all pages. This operation uses GET method on endpoint /api/v1/pages. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets. This operation uses GET method on endpoint /api/v1/pages. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets",
+    "method": "GET",
+    "endpoint": "/api/v1/pages",
+    "category": "Read Operations",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    },
+    "detailed_info": {
+      "purpose": "To retrieve multiple pages records for analysis or display",
+      "use_cases": [
+        "Building pages dashboards",
+        "Generating pages reports",
+        "Populating dropdown selections"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "get_page",
+    "operation": "get_page",
+    "description": "Get a single page. This operation uses GET method on endpoint /api/v1/pages/{id}. Required parameters: id. Category: Read Operations. This operation uses GET method on endpoint /api/v1/pages/{id}. Required parameters: id. Category: Read Operations",
+    "method": "GET",
+    "endpoint": "/api/v1/pages/{id}",
+    "category": "Read Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To fetch detailed information about a specific page",
+      "use_cases": [
+        "Displaying page details to users",
+        "Validating page existence",
+        "Fetching page for editing"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "create_page",
+    "operation": "create_page",
+    "description": "Create a new page. This operation uses POST method on endpoint /api/v1/pages. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body. This operation uses POST method on endpoint /api/v1/pages. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body",
+    "method": "POST",
+    "endpoint": "/api/v1/pages",
+    "category": "Create Operations",
+    "parameters": {
+      "properties": "object - Properties to set"
+    },
+    "detailed_info": {
+      "purpose": "To add new page entries to your workspace or organization",
+      "use_cases": [
+        "Adding new page from user input",
+        "Bulk importing page data",
+        "Duplicating existing page with modifications"
+      ],
+      "response_format": "Created resource object with generated ID",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "update_page",
+    "operation": "update_page",
+    "description": "Update a page. This operation uses PATCH method on endpoint /api/v1/pages/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body. This operation uses PATCH method on endpoint /api/v1/pages/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body",
+    "method": "PATCH",
+    "endpoint": "/api/v1/pages/{id}",
+    "category": "Update Operations",
+    "parameters": {
+      "id": "string - Id (required)",
+      "properties": "object - Properties to update"
+    },
+    "detailed_info": {
+      "purpose": "To modify existing page data with new values",
+      "use_cases": [
+        "Saving user edits to page",
+        "Bulk updating page properties",
+        "Syncing page changes"
+      ],
+      "response_format": "Updated resource object with all current values",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "delete_page",
+    "operation": "delete_page",
+    "description": "Delete a page. This operation uses DELETE method on endpoint /api/v1/pages/{id}. Required parameters: id. Category: Delete Operations. This action cannot be undone - use with caution. This operation uses DELETE method on endpoint /api/v1/pages/{id}. Required parameters: id. Category: Delete Operations. This action cannot be undone - use with caution",
+    "method": "DELETE",
+    "endpoint": "/api/v1/pages/{id}",
+    "category": "Delete Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To remove page that are no longer needed",
+      "use_cases": [
+        "Removing obsolete page",
+        "Cleaning up test page",
+        "User-requested page deletion"
+      ],
+      "response_format": "Success confirmation or deletion receipt",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Delete operations may have strict rate limits (typically 50 requests/hour)"
+    }
+  },
+  {
+    "name": "clone_page",
+    "operation": "clone_page",
+    "description": "Clone a page. This operation uses POST method on endpoint /api/v1/pages/{id}/clone. Required parameters: id. Category: General Operations. This operation uses POST method on endpoint /api/v1/pages/{id}/clone. Required parameters: id. Category: General Operations",
+    "method": "POST",
+    "endpoint": "/api/v1/pages/{id}/clone",
+    "category": "General Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To perform clone operations on page",
+      "use_cases": [
+        "General clone operations on page"
+      ],
+      "response_format": "Created resource object with generated ID",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "list_databases",
+    "operation": "list_databases",
+    "description": "List all databases. This operation uses GET method on endpoint /api/v1/databases. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets. This operation uses GET method on endpoint /api/v1/databases. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets",
+    "method": "GET",
+    "endpoint": "/api/v1/databases",
+    "category": "Read Operations",
+    "parameters": {
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    },
+    "detailed_info": {
+      "purpose": "To retrieve multiple databases records for analysis or display",
+      "use_cases": [
+        "Building databases dashboards",
+        "Generating databases reports",
+        "Populating dropdown selections"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "get_database",
+    "operation": "get_database",
+    "description": "Get a single database. This operation uses GET method on endpoint /api/v1/databases/{id}. Required parameters: id. Category: Read Operations. This operation uses GET method on endpoint /api/v1/databases/{id}. Required parameters: id. Category: Read Operations",
+    "method": "GET",
+    "endpoint": "/api/v1/databases/{id}",
+    "category": "Read Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To fetch detailed information about a specific database",
+      "use_cases": [
+        "Displaying database details to users",
+        "Validating database existence",
+        "Fetching database for editing"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "create_database",
+    "operation": "create_database",
+    "description": "Create a new database. This operation uses POST method on endpoint /api/v1/databases. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body. This operation uses POST method on endpoint /api/v1/databases. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body",
+    "method": "POST",
+    "endpoint": "/api/v1/databases",
+    "category": "Create Operations",
+    "parameters": {
+      "properties": "object - Properties to set"
+    },
+    "detailed_info": {
+      "purpose": "To add new database entries to your workspace or organization",
+      "use_cases": [
+        "Adding new database from user input",
+        "Bulk importing database data",
+        "Duplicating existing database with modifications"
+      ],
+      "response_format": "Created resource object with generated ID",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "update_database",
+    "operation": "update_database",
+    "description": "Update a database. This operation uses PATCH method on endpoint /api/v1/databases/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body. This operation uses PATCH method on endpoint /api/v1/databases/{id}. Required parameters: id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body",
+    "method": "PATCH",
+    "endpoint": "/api/v1/databases/{id}",
+    "category": "Update Operations",
+    "parameters": {
+      "id": "string - Id (required)",
+      "properties": "object - Properties to update"
+    },
+    "detailed_info": {
+      "purpose": "To modify existing database data with new values",
+      "use_cases": [
+        "Saving user edits to database",
+        "Bulk updating database properties",
+        "Syncing database changes"
+      ],
+      "response_format": "Updated resource object with all current values",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "delete_database",
+    "operation": "delete_database",
+    "description": "Delete a database. This operation uses DELETE method on endpoint /api/v1/databases/{id}. Required parameters: id. Category: Delete Operations. This action cannot be undone - use with caution. This operation uses DELETE method on endpoint /api/v1/databases/{id}. Required parameters: id. Category: Delete Operations. This action cannot be undone - use with caution",
+    "method": "DELETE",
+    "endpoint": "/api/v1/databases/{id}",
+    "category": "Delete Operations",
+    "parameters": {
+      "id": "string - Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To remove database that are no longer needed",
+      "use_cases": [
+        "Removing obsolete database",
+        "Cleaning up test database",
+        "User-requested database deletion"
+      ],
+      "response_format": "Success confirmation or deletion receipt",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Delete operations may have strict rate limits (typically 50 requests/hour)"
+    }
+  },
+  {
+    "name": "list_page_relations",
+    "operation": "list_page_relations",
+    "description": "List all relations for a page. This operation uses GET method on endpoint /api/v1/pages/{page_id}/relations. Required parameters: page_id. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets. This operation uses GET method on endpoint /api/v1/pages/{page_id}/relations. Required parameters: page_id. Optional parameters: page_size, start_cursor. Category: Read Operations. Use pagination parameters for large result sets",
+    "method": "GET",
+    "endpoint": "/api/v1/pages/{page_id}/relations",
+    "category": "Read Operations",
+    "parameters": {
+      "page_id": "string - Page Id (required)",
+      "page_size": "number - Number of items to retrieve",
+      "start_cursor": "string - Pagination cursor"
+    },
+    "detailed_info": {
+      "purpose": "To retrieve multiple page_relations records for analysis or display",
+      "use_cases": [
+        "Building page_relations dashboards",
+        "Generating page_relations reports",
+        "Populating dropdown selections"
+      ],
+      "response_format": "Single object with resource details",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Standard rate limits apply (typically 1000 requests/hour)"
+    }
+  },
+  {
+    "name": "create_page_relation",
+    "operation": "create_page_relation",
+    "description": "Create a new relation for a page. This operation uses POST method on endpoint /api/v1/pages/{page_id}/relations. Required parameters: page_id. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body. This operation uses POST method on endpoint /api/v1/pages/{page_id}/relations. Required parameters: page_id. Optional parameters: properties. Category: Create Operations. Ensure all required fields are provided in the request body",
+    "method": "POST",
+    "endpoint": "/api/v1/pages/{page_id}/relations",
+    "category": "Create Operations",
+    "parameters": {
+      "page_id": "string - Page Id (required)",
+      "properties": "object - Properties to set"
+    },
+    "detailed_info": {
+      "purpose": "To add new page_relation entries to your workspace or organization",
+      "use_cases": [
+        "Adding new page_relation from user input",
+        "Bulk importing page_relation data",
+        "Duplicating existing page_relation with modifications"
+      ],
+      "response_format": "Created resource object with generated ID",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "update_page_relation",
+    "operation": "update_page_relation",
+    "description": "Update a relation for a page. This operation uses PATCH method on endpoint /api/v1/pages/{page_id}/relations/{relation_id}. Required parameters: page_id, relation_id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body. This operation uses PATCH method on endpoint /api/v1/pages/{page_id}/relations/{relation_id}. Required parameters: page_id, relation_id. Optional parameters: properties. Category: Update Operations. Ensure all required fields are provided in the request body",
+    "method": "PATCH",
+    "endpoint": "/api/v1/pages/{page_id}/relations/{relation_id}",
+    "category": "Update Operations",
+    "parameters": {
+      "page_id": "string - Page Id (required)",
+      "relation_id": "string - Relation Id (required)",
+      "properties": "object - Properties to update"
+    },
+    "detailed_info": {
+      "purpose": "To modify existing page_relation data with new values",
+      "use_cases": [
+        "Saving user edits to page_relation",
+        "Bulk updating page_relation properties",
+        "Syncing page_relation changes"
+      ],
+      "response_format": "Updated resource object with all current values",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Write operations may have lower rate limits (typically 100 requests/hour)"
+    }
+  },
+  {
+    "name": "delete_page_relation",
+    "operation": "delete_page_relation",
+    "description": "Delete a relation for a page. This operation uses DELETE method on endpoint /api/v1/pages/{page_id}/relations/{relation_id}. Required parameters: page_id, relation_id. Category: Delete Operations. This action cannot be undone - use with caution. This operation uses DELETE method on endpoint /api/v1/pages/{page_id}/relations/{relation_id}. Required parameters: page_id, relation_id. Category: Delete Operations. This action cannot be undone - use with caution",
+    "method": "DELETE",
+    "endpoint": "/api/v1/pages/{page_id}/relations/{relation_id}",
+    "category": "Delete Operations",
+    "parameters": {
+      "page_id": "string - Page Id (required)",
+      "relation_id": "string - Relation Id (required)"
+    },
+    "detailed_info": {
+      "purpose": "To remove page_relation that are no longer needed",
+      "use_cases": [
+        "Removing obsolete page_relation",
+        "Cleaning up test page_relation",
+        "User-requested page_relation deletion"
+      ],
+      "response_format": "Success confirmation or deletion receipt",
+      "authentication": "Requires valid API token in Authorization header",
+      "rate_limits": "Delete operations may have strict rate limits (typically 50 requests/hour)"
+    }
+  }
+]

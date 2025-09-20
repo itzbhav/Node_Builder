@@ -1,0 +1,7 @@
+{
+  "platform": "Slack",
+  "agent_name": "SlackAgent",
+  "version": "1.0.0",
+  "capabilities": 2,
+  "generated_at": "2024-01-01T00:00:00Z"
+}

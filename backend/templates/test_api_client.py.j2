@@ -1,0 +1,55 @@
+"""
+Test script for {{ config.platform.title() }} API Client
+{{ "=" * (config.platform|length + 20) }}
+
+Test the API client functionality.
+"""
+
+import asyncio
+import json
+from api_client import {{ config.platform|snake_case }}_api_client
+
+async def test_api_client():
+    """Test the API client"""
+    print(f"Testing {{ config.platform }} API Client")
+    print("=" * 50)
+    
+    # Initialize API client
+    client = {{ config.platform|snake_case }}_api_client()
+    
+    # Test connection
+    print("\n1. Testing connection...")
+    try:
+        health = await client.health_check()
+        print(f"✅ Connection: {health}")
+    except Exception as e:
+        print(f"❌ Connection failed: {e}")
+    
+    # Test each endpoint
+    print("\n2. Testing endpoints...")
+    {% for tool in config.tools %}
+    print(f"\n   Testing {{ tool.endpoint }}...")
+    try:
+        {% if tool.method == 'GET' %}
+        result = await client.get("{{ tool.endpoint }}")
+        {% elif tool.method == 'POST' %}
+        test_data = {
+            {% for param in tool.parameters %}
+            "{{ param.name }}": "test_{{ param.name }}"{% if not loop.last %},{% endif %}
+            {% endfor %}
+        }
+        result = await client.post("{{ tool.endpoint }}", data=test_data)
+        {% else %}
+        result = await client.request("{{ tool.method }}", "{{ tool.endpoint }}")
+        {% endif %}
+        print(f"   ✅ {{ tool.endpoint }}: {result}")
+    except Exception as e:
+        print(f"   ❌ {{ tool.endpoint }} failed: {e}")
+    
+    {% endfor %}
+    
+    print("\n" + "=" * 50)
+    print("API client test completed!")
+
+if __name__ == "__main__":
+    asyncio.run(test_api_client()) 

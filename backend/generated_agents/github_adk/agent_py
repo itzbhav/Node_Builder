@@ -1,0 +1,147 @@
+"""
+Github Agent - Enhanced ADK with Agent Builder compatibility
+"""
+
+import os
+import json
+from typing import Dict, Any, Optional, List
+from .api_client import GithubAPIClient
+from .tools import GithubTools
+from .config import GithubConfig
+from .intent_mapping import GithubIntentMapping
+
+class GithubAgent:
+    """Enhanced Agent for GitHub platform with Agent Builder compatibility"""
+    
+    def __init__(self, api_key: str = None, config: Dict[str, Any] = None):
+        self.config = GithubConfig(config or {})
+        self.api_key = api_key or os.getenv("GITHUB_API_KEY") or self.config.get_api_key()
+        self.api_client = GithubAPIClient(self.api_key, self.config)
+        self.tools = GithubTools(self.api_client)
+        self.intent_mapping = GithubIntentMapping()
+        
+        if not self.api_key:
+            raise ValueError(f"Github API key is required")
+    
+    def get_capabilities(self) -> Dict[str, Any]:
+        """Get available capabilities"""
+        return {
+            "platform": "GitHub",
+            "capabilities": 2,
+            "methods": [cap['name'] for cap in capabilities],
+            "agent_builder_compatible": True
+        }
+    
+    def get_agent_builder_actions(self) -> List[Dict[str, Any]]:
+        """Get Agent Builder compatible actions"""
+        actions = []
+        for cap in capabilities:
+            actions.append({
+                "action": cap['id'].replace('capability_', ''),
+                "name": cap['name'],
+                "description": cap['description'],
+                "category": cap['category'],
+                "parameters": cap.get('parameters', []),
+                "method": cap['method'],
+                "endpoint": cap['endpoint']
+            })
+        return actions
+    
+    def execute_agent_builder_action(self, action: str, action_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Execute Agent Builder action"""
+        if hasattr(self, f"agent_builder_{action}"):
+            return getattr(self, f"agent_builder_{action}")(action_data)
+        else:
+            return {
+                "success": False,
+                "action": action,
+                "error": f"Unknown action: {action}",
+                "message": f"Action {action} not found"
+            }
+    
+    def _extract_agent_builder_params(self, action_data: Dict[str, Any], action: str) -> Dict[str, Any]:
+        """Extract parameters from Agent Builder action data"""
+        params = {}
+        
+        # Extract parameters from action_data
+        if 'parameters' in action_data:
+            params.update(action_data['parameters'])
+        
+        # Extract from body if present
+        if 'body' in action_data:
+            params.update(action_data['body'])
+        
+        # Extract from query if present
+        if 'query' in action_data:
+            params.update(action_data['query'])
+        
+        return params
+    
+    # Standard capability methods
+
+    def _repos_owner_repo(self, **kwargs):
+        """Get repository information"""
+        return self.api_client._repos_owner_repo(**kwargs)
+
+
+    def _user(self, **kwargs):
+        """Get user information"""
+        return self.api_client._user(**kwargs)
+
+    
+    # Agent Builder interface methods
+
+    def agent_builder__repos_owner_repo(self, action_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Agent Builder interface for Get repository information"""
+        try:
+            # Extract parameters from Agent Builder action data
+            params = self._extract_agent_builder_params(action_data, '_repos_owner_repo')
+            
+            # Execute the capability
+            result = self.api_client._repos_owner_repo(**params)
+            
+            return {
+                "success": True,
+                "action": "_repos_owner_repo",
+                "result": result,
+                "message": "Successfully executed Get repository information"
+            }
+        except Exception as e:
+            return {
+                "success": False,
+                "action": "_repos_owner_repo",
+                "error": str(e),
+                "message": "Failed to execute Get repository information"
+            }
+
+
+    def agent_builder__user(self, action_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Agent Builder interface for Get user information"""
+        try:
+            # Extract parameters from Agent Builder action data
+            params = self._extract_agent_builder_params(action_data, '_user')
+            
+            # Execute the capability
+            result = self.api_client._user(**params)
+            
+            return {
+                "success": True,
+                "action": "_user",
+                "result": result,
+                "message": "Successfully executed Get user information"
+            }
+        except Exception as e:
+            return {
+                "success": False,
+                "action": "_user",
+                "error": str(e),
+                "message": "Failed to execute Get user information"
+            }
+
+    
+    def execute_action(self, action: str, **kwargs) -> Dict[str, Any]:
+        """Execute an action on GitHub"""
+        if hasattr(self, action):
+            return getattr(self, action)(**kwargs)
+        else:
+            raise ValueError(f"Unknown action: {action}")

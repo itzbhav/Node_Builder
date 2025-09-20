@@ -1,0 +1,416 @@
+{
+  "platform": "ZohoBooks",
+  "version": "1.0.0",
+  "generated_at": "2025-08-21T05:03:48.028828",
+  "total_operations": 10,
+  "operations": {
+    "list_invoices": {
+      "name": "list_invoices",
+      "method": "GET",
+      "endpoint": "/invoices",
+      "description": "List all invoices",
+      "category": "Invoices",
+      "parameters": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "in": "query",
+          "description": "Page number for pagination"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "in": "query",
+          "description": "Items per page"
+        }
+      ],
+      "request_body": {
+        "required": false,
+        "content_type": null
+      },
+      "response": {
+        "type": "json",
+        "content_type": "application/json"
+      },
+      "examples": {
+        "request": {
+          "method": "GET",
+          "endpoint": "/invoices",
+          "parameters": {}
+        },
+        "response": {
+          "status": 200,
+          "data": {
+            "id": "example_id",
+            "result": "success"
+          }
+        }
+      }
+    },
+    "create_invoice": {
+      "name": "create_invoice",
+      "method": "POST",
+      "endpoint": "/invoices",
+      "description": "Create a new invoice",
+      "category": "Invoices",
+      "parameters": [],
+      "request_body": {
+        "required": true,
+        "content_type": "application/json"
+      },
+      "response": {
+        "type": "json",
+        "content_type": "application/json"
+      },
+      "examples": {
+        "request": {
+          "method": "POST",
+          "endpoint": "/invoices",
+          "body": {
+            "field1": "value1",
+            "field2": "value2"
+          }
+        },
+        "response": {
+          "status": 200,
+          "data": {
+            "id": "example_id",
+            "result": "success"
+          }
+        }
+      }
+    },
+    "get_invoice": {
+      "name": "get_invoice",
+      "method": "GET",
+      "endpoint": "/invoices/{invoice_id}",
+      "description": "Get invoice by ID",
+      "category": "Invoices",
+      "parameters": [
+        {
+          "name": "invoice_id",
+          "type": "string",
+          "required": true,
+          "in": "path",
+          "description": "invoice_id identifier"
+        }
+      ],
+      "request_body": {
+        "required": false,
+        "content_type": null
+      },
+      "response": {
+        "type": "json",
+        "content_type": "application/json"
+      },
+      "examples": {
+        "request": {
+          "method": "GET",
+          "endpoint": "/invoices/{invoice_id}",
+          "parameters": {
+            "invoice_id": "example_invoice_id"
+          }
+        },
+        "response": {
+          "status": 200,
+          "data": {
+            "id": "example_id",
+            "result": "success"
+          }
+        }
+      }
+    },
+    "update_invoice": {
+      "name": "update_invoice",
+      "method": "PUT",
+      "endpoint": "/invoices/{invoice_id}",
+      "description": "Update an invoice",
+      "category": "Invoices",
+      "parameters": [
+        {
+          "name": "invoice_id",
+          "type": "string",
+          "required": true,
+          "in": "path",
+          "description": "invoice_id identifier"
+        }
+      ],
+      "request_body": {
+        "required": true,
+        "content_type": "application/json"
+      },
+      "response": {
+        "type": "json",
+        "content_type": "application/json"
+      },
+      "examples": {
+        "request": {
+          "method": "PUT",
+          "endpoint": "/invoices/{invoice_id}",
+          "parameters": {
+            "invoice_id": "example_invoice_id"
+          },
+          "body": {
+            "field1": "value1",
+            "field2": "value2"
+          }
+        },
+        "response": {
+          "status": 200,
+          "data": {
+            "id": "example_id",
+            "result": "success"
+          }
+        }
+      }
+    },
+    "delete_invoice": {
+      "name": "delete_invoice",
+      "method": "DELETE",
+      "endpoint": "/invoices/{invoice_id}",
+      "description": "Delete an invoice",
+      "category": "Invoices",
+      "parameters": [
+        {
+          "name": "invoice_id",
+          "type": "string",
+          "required": true,
+          "in": "path",
+          "description": "invoice_id identifier"
+        }
+      ],
+      "request_body": {
+        "required": false,
+        "content_type": null
+      },
+      "response": {
+        "type": "json",
+        "content_type": "application/json"
+      },
+      "examples": {
+        "request": {
+          "method": "DELETE",
+          "endpoint": "/invoices/{invoice_id}",
+          "parameters": {
+            "invoice_id": "example_invoice_id"
+          }
+        },
+        "response": {
+          "status": 200,
+          "data": {
+            "id": "example_id",
+            "result": "success"
+          }
+        }
+      }
+    },
+    "list_contacts": {
+      "name": "list_contacts",
+      "method": "GET",
+      "endpoint": "/contacts",
+      "description": "List all contacts",
+      "category": "Contacts",
+      "parameters": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "in": "query",
+          "description": "Page number for pagination"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "in": "query",
+          "description": "Items per page"
+        }
+      ],
+      "request_body": {
+        "required": false,
+        "content_type": null
+      },
+      "response": {
+        "type": "json",
+        "content_type": "application/json"
+      },
+      "examples": {
+        "request": {
+          "method": "GET",
+          "endpoint": "/contacts",
+          "parameters": {}
+        },
+        "response": {
+          "status": 200,
+          "data": {
+            "id": "example_id",
+            "result": "success"
+          }
+        }
+      }
+    },
+    "create_contact": {
+      "name": "create_contact",
+      "method": "POST",
+      "endpoint": "/contacts",
+      "description": "Create a new contact",
+      "category": "Contacts",
+      "parameters": [],
+      "request_body": {
+        "required": true,
+        "content_type": "application/json"
+      },
+      "response": {
+        "type": "json",
+        "content_type": "application/json"
+      },
+      "examples": {
+        "request": {
+          "method": "POST",
+          "endpoint": "/contacts",
+          "body": {
+            "field1": "value1",
+            "field2": "value2"
+          }
+        },
+        "response": {
+          "status": 200,
+          "data": {
+            "id": "example_id",
+            "result": "success"
+          }
+        }
+      }
+    },
+    "get_contact": {
+      "name": "get_contact",
+      "method": "GET",
+      "endpoint": "/contacts/{contact_id}",
+      "description": "Get contact by ID",
+      "category": "Contacts",
+      "parameters": [
+        {
+          "name": "contact_id",
+          "type": "string",
+          "required": true,
+          "in": "path",
+          "description": "contact_id identifier"
+        }
+      ],
+      "request_body": {
+        "required": false,
+        "content_type": null
+      },
+      "response": {
+        "type": "json",
+        "content_type": "application/json"
+      },
+      "examples": {
+        "request": {
+          "method": "GET",
+          "endpoint": "/contacts/{contact_id}",
+          "parameters": {
+            "contact_id": "example_contact_id"
+          }
+        },
+        "response": {
+          "status": 200,
+          "data": {
+            "id": "example_id",
+            "result": "success"
+          }
+        }
+      }
+    },
+    "send_invoice": {
+      "name": "send_invoice",
+      "method": "POST",
+      "endpoint": "/invoices/{invoice_id}/send",
+      "description": "Send invoice to customer",
+      "category": "Invoices",
+      "parameters": [
+        {
+          "name": "invoice_id",
+          "type": "string",
+          "required": true,
+          "in": "path",
+          "description": "invoice_id identifier"
+        }
+      ],
+      "request_body": {
+        "required": true,
+        "content_type": "application/json"
+      },
+      "response": {
+        "type": "json",
+        "content_type": "application/json"
+      },
+      "examples": {
+        "request": {
+          "method": "POST",
+          "endpoint": "/invoices/{invoice_id}/send",
+          "parameters": {
+            "invoice_id": "example_invoice_id"
+          },
+          "body": {
+            "field1": "value1",
+            "field2": "value2"
+          }
+        },
+        "response": {
+          "status": 200,
+          "data": {
+            "id": "example_id",
+            "result": "success"
+          }
+        }
+      }
+    },
+    "mark_paid": {
+      "name": "mark_paid",
+      "method": "POST",
+      "endpoint": "/invoices/{invoice_id}/status/paid",
+      "description": "Mark invoice as paid",
+      "category": "Invoices",
+      "parameters": [
+        {
+          "name": "invoice_id",
+          "type": "string",
+          "required": true,
+          "in": "path",
+          "description": "invoice_id identifier"
+        }
+      ],
+      "request_body": {
+        "required": true,
+        "content_type": "application/json"
+      },
+      "response": {
+        "type": "json",
+        "content_type": "application/json"
+      },
+      "examples": {
+        "request": {
+          "method": "POST",
+          "endpoint": "/invoices/{invoice_id}/status/paid",
+          "parameters": {
+            "invoice_id": "example_invoice_id"
+          },
+          "body": {
+            "field1": "value1",
+            "field2": "value2"
+          }
+        },
+        "response": {
+          "status": 200,
+          "data": {
+            "id": "example_id",
+            "result": "success"
+          }
+        }
+      }
+    }
+  }
+}

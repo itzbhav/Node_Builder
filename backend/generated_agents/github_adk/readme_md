@@ -1,0 +1,100 @@
+# Github Integration - Enhanced ADK
+
+Auto-generated enhanced integration for GitHub platform with Agent Builder compatibility.
+
+## Features
+
+- ✅ **Ultra-effective API discovery**
+- ✅ **Agent Builder compatibility**
+- ✅ **Enhanced error handling**
+- ✅ **Rate limiting and retry logic**
+- ✅ **Comprehensive logging**
+- ✅ **Intent mapping**
+- ✅ **Complete ADK package**
+
+## Setup
+
+1. Install requirements:
+```bash
+pip install -r requirements.txt
+```
+
+2. Set API key:
+```bash
+export GITHUB_API_KEY="your_api_key_here"
+```
+
+3. (Optional) Set Agent Builder settings:
+```bash
+export AGENT_BUILDER_ENDPOINT="http://your-agent-builder.com"
+export AGENT_BUILDER_API_KEY="your_agent_builder_key"
+```
+
+## Usage
+
+### Standard Usage
+
+```python
+from github_agent import GithubAgent
+
+# Initialize agent
+agent = GithubAgent()
+
+# Use capabilities
+# Get repository information
+# Get user information
+```
+
+### Agent Builder Usage
+
+```python
+from github_agent import GithubAgent
+from github_agent_builder_interface import GithubAgentBuilderInterface
+
+# Initialize agent
+agent = GithubAgent()
+
+# Initialize Agent Builder interface
+interface = GithubAgentBuilderInterface(agent.config)
+
+# Register actions with Agent Builder
+result = interface.register_actions(agent)
+
+# Execute Agent Builder action
+action_data = {
+    "parameters": {
+        "channel": "#general",
+        "text": "Hello from Agent Builder!"
+    }
+}
+result = interface.execute_action("send_message", action_data, agent)
+```
+
+## Available Capabilities
+
+- GET /repos/{owner}/{repo}: Get repository information
+- GET /user: Get user information
+
+## Agent Builder Integration
+
+This ADK package includes full Agent Builder compatibility:
+
+- **Action Registration**: Automatically register actions with Agent Builder platforms
+- **Intent Mapping**: Map natural language intents to API actions
+- **Parameter Extraction**: Extract parameters from Agent Builder action data
+- **Result Handling**: Send results back to Agent Builder platforms
+- **Error Handling**: Comprehensive error handling for Agent Builder workflows
+
+## Configuration
+
+The integration supports extensive configuration:
+
+- **Rate Limiting**: Configurable rate limits per capability
+- **Retry Logic**: Automatic retry with exponential backoff
+- **Logging**: Comprehensive logging with configurable levels
+- **Agent Builder**: Full Agent Builder platform integration
+- **Authentication**: Multiple authentication methods support
+
+## Generated at
+
+2025-08-04 11:42:26
